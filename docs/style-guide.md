@@ -10,8 +10,10 @@ Use the variables. Never copy a value by hand.
    A hard-coded color will not change in dark mode.
 2. **Never set `font-size` on `html` or `body`.** The `rem` sizes assume 16px.
 3. **Do not edit `variables.css` or `base.css` directly.** Ask member 1, or open a Pull Request.
+   Exception: members 2 and 3 add their own tokens inside their labeled block at the end of `:root` in `variables.css`.
 4. Each member edits only their own CSS file (see the README table).
 5. Need a value that is not in `variables.css`? Ask member 1 to add it, so we keep one source of truth.
+6. **Headings always use `var(--font-display)`.** Never write a `font-family` by hand.
 
 ## 2. Token naming
 
@@ -28,7 +30,9 @@ Use the variables. Never copy a value by hand.
 | `--color-btn-*` | button colors | `var(--color-btn-primary-bg)` |
 | `--color-border-*` | borders and dividers | `var(--color-border-subtle)` |
 | `--color-accent*` | gold accent | `var(--color-accent)` |
+| `--color-error` | error messages and invalid inputs (not from Figma) | `var(--color-error)` |
 | `--overlay-*`, `--gradient-*` | image overlays and gradients | `var(--overlay-image-medium)` |
+| `--page-width`, `--page-height` | Figma frame size (landing page) | `var(--page-width)` |
 
 Careful: `--text-*` is a size, `--color-text-*` is a color.
 
@@ -52,11 +56,16 @@ Careful: `--text-*` is a size, `--color-text-*` is a color.
 
 ## 5. Fonts
 
+The Figma template uses one commercial font for headings (Roslindale Deck Narrow Bold).
+As agreed with the TA, we use a similar free Google font instead. All other fonts are the same as Figma.
+
 | Use | Variable | Font |
 |---|---|---|
-| Headings | `--font-display` | Roslindale (not available), falls back to Playfair Display |
+| Headings | `--font-display` | Playfair Display Bold (free substitute for Roslindale Deck Narrow Bold) |
 | Body, buttons, UI | `--font-sans` | Manrope |
 | Eyebrows, stats, meta | `--font-accent` | Raleway |
 | Navigation links | `--font-nav` | EB Garamond |
 | Logo | `--font-logo` | Playfair Display SC |
 | Captions | `--font-editorial` | Old Standard TT |
+
+Headings are wider than the Figma font. Keep the Figma `font-size`, check that lines break where Figma breaks them, and only if needed adjust `letter-spacing` by a very small amount.

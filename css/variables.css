@@ -2,18 +2,9 @@
 @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400&family=Manrope:wght@400;500;600;700&family=Old+Standard+TT:wght@400&family=Playfair+Display:wght@700&family=Playfair+Display+SC:wght@400&family=Raleway:wght@400;700&display=swap');
 
 /*
- * Note on "Roslindale" (Deck Narrow Bold):
- * Roslindale is a commercial typeface (DJR) and is not hosted on Google Fonts.
- * Until we have the font files, headings fall back to Playfair Display.
- * If you have the files, add a self-hosted @font-face rule below:
- *
- * @font-face {
- *   font-family: 'Roslindale';
- *   src: url('../assets/fonts/Roslindale-DeckNarrowBold.woff2') format('woff2');
- *   font-weight: 700;
- *   font-style: normal;
- *   font-display: swap;
- * }
+ * Heading font: the Figma template uses "Roslindale Deck Narrow Bold" (commercial, DJR).
+ * As agreed with the TA, we use a similar free Google font instead:
+ * Playfair Display Bold (high-contrast serif with sharp serifs).
  */
 
 :root {
@@ -22,7 +13,7 @@
   /* ------------------------------------------------------------------------
      Typography — Font Families
      ------------------------------------------------------------------------ */
-  --font-display: 'Roslindale', 'Playfair Display', Georgia, serif;   /* Headings (Deck Narrow Bold) */
+  --font-display: 'Playfair Display', Georgia, serif;                 /* Headings (replaces Roslindale Deck Narrow Bold) */
   --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;       /* Body, UI, Buttons, FAQ */
   --font-accent: 'Raleway', system-ui, -apple-system, sans-serif;     /* Eyebrows, Stats, Meta */
   --font-nav: 'EB Garamond', Georgia, serif;                          /* Top Navigation Links */
@@ -143,14 +134,18 @@
     rgba(89, 92, 94, 0) 100%
   );
 
-  --color-error: #D93025;
   /* ------------------------------------------------------------------------
-     Layout Dimensions
+     Feedback (not from Figma)
+     ------------------------------------------------------------------------ */
+  --color-error: #D93025;
+
+  /* ------------------------------------------------------------------------
+     Layout Dimensions (Figma frame size)
      ------------------------------------------------------------------------ */
   --page-width: 1280px;
   --page-height: 4888px;
 
-    /* ---- Tokens added by member 2 (header / hero) ---- */
+  /* ---- Tokens added by member 2 (header / hero) ---- */
 
   /* ---- Tokens added by member 3 (sections / footer) ---- */
 }
@@ -197,5 +192,6 @@
   --color-border-badge: #EAEAEA;                      /* Badge border stroke */
   --color-border-header: rgba(255, 255, 255, 0.14);
 
-  --color-error: #F28B82;   /* lighter red so it stays readable on the dark background */
+  /* Feedback */
+  --color-error: #F28B82;                             /* lighter red so it stays readable on the dark background */
 }
