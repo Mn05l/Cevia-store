@@ -143,6 +143,7 @@
     rgba(89, 92, 94, 0) 100%
   );
 
+  --color-error: #D93025;
   /* ------------------------------------------------------------------------
      Layout Dimensions
      ------------------------------------------------------------------------ */
@@ -195,4 +196,6 @@
   --color-border-subtle: #C6C6C6;                     /* Circular outline buttons (#F0F0F0 / #C6C6C6) */
   --color-border-badge: #EAEAEA;                      /* Badge border stroke */
   --color-border-header: rgba(255, 255, 255, 0.14);
+
+  --color-error: #F28B82;   /* lighter red so it stays readable on the dark background */
 }
