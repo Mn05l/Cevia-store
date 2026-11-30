@@ -1,7 +1,10 @@
 /* Hero Section */
 .hero {
     position: relative;
-    min-height: 700px;
+    width: 100%;
+    max-width: none;
+    min-height: 785px;
+    margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -17,7 +20,7 @@
 }
 /* Hero Content */
 .hero-content {
-    max-width: 800px;
+    max-width: 1042px;
     padding: 120px 20px 40px;
     z-index: 1;
 }
@@ -33,21 +36,11 @@
 .hero-description {
     font-family: var(--font-sans);
     font-size: var(--text-lead);
-    font-weight: var(--font-weight-regular);
+    font-weight: var(--font-weight-medium);
     line-height: var(--leading-normal);
     letter-spacing: var(--tracking-wide);
     color: var(--color-text-on-image);
     margin-bottom: 32px;
-}
-/* Hero Button */
-.hero-btn {
-    display: inline-block;
-    padding: 14px 32px;
-    background-color: var(--color-btn-header-bg);
-    color: var(--color-btn-header-text);
-    font-family: var(--font-sans);
-    font-size: var(--text-ui);
-    text-decoration: none;
 }
 /* Scroll Indicator */
 .scroll-indicator {
@@ -55,13 +48,27 @@
     bottom: 30px;
     left: 50%;
     transform: translateX(-50%);
+    width: 23px;
+    height: 23px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     color: var(--color-text-on-image);
-    font-size: var(--text-display);
+    font-size: 0;
     text-decoration: none;
+}
+.scroll-indicator::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
 }
 /* Responsive Hero */
 @media (max-width: 768px) {
     .hero {
+        width: 100%;
         min-height: 100vh;
         min-height: 100svh;
         background-position: center;
@@ -81,12 +88,8 @@
         line-height: var(--leading-normal);
         margin-bottom: 26px;
     }
-    .hero-btn {
-        padding: 12px 24px;
-    }
     .scroll-indicator {
         bottom: 18px;
-        font-size: var(--text-h3);
     }
 }
 @media (max-width: 380px) {
