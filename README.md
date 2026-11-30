@@ -126,12 +126,12 @@ Every page loads files in this order:
 
 | # | Member | Responsible for | Files |
 |---|---|---|---|
-| 1 | [name] | Repo, design tokens, theme, cart helpers, products data | `css/variables.css`, `css/base.css`, `css/components.css`, `js/theme.js`, `js/storage.js`, `js/products.js`, `assets/images/products/`, `docs/` |
-| 2 | [name] | Landing page: header and hero | `index.html` (header + hero blocks), `css/hero.css`, `css/layout.css` (header part) |
-| 3 | [name] | Landing page: product cards, banners, footer | `index.html` (sections + footer blocks), `css/sections.css`, `css/layout.css` (footer part), `js/home.js` |
-| 4 | [name] | Shop / category page, search, filters | `shop.html`, `css/shop.css`, `js/shop.js` |
-| 5 | [name] | Product details page | `product.html`, `css/product.css`, `js/product.js` |
-| 6 | [name] | Cart and checkout | `cart.html`, `checkout.html`, `css/cart.css`, `js/cart.js` |
-| 7 | [name] | Login, register, about, policies | `login.html`, `register.html`, `about.html`, `terms.html`, `privacy.html`, `css/auth.css`, `css/info.css`, `js/auth.js` |
+| 1 | [member 1] | Repo, design tokens, theme, cart helpers, products data | `css/variables.css`, `css/base.css`, `css/components.css`, `js/theme.js`, `js/storage.js`, `js/products.js`, `assets/images/products/`, `docs/` |
+| 2 | [member 2] | Landing page: header and hero | `index.html` (header + hero blocks), `css/hero.css`, `css/layout.css` (header part) |
+| 3 | [member 3] | Landing page: product cards, banners, footer | `index.html` (sections + footer blocks), `css/sections.css`, `css/layout.css` (footer part), `js/home.js` |
+| 4 | [member 4] | Shop / category page, search, filters | `shop.html`, `css/shop.css`, `js/shop.js` |
+| 5 | [member 5] | Product details page | `product.html`, `css/product.css`, `js/product.js` |
+| 6 | [member 6] | Cart and checkout | `cart.html`, `checkout.html`, `css/cart.css`, `js/cart.js` |
+| 7 | [member 7] | Login, register, about, policies | `login.html`, `register.html`, `about.html`, `terms.html`, `privacy.html`, `css/auth.css`, `css/info.css`, `js/auth.js` |
 
 Shared files: `index.html` and `css/layout.css` are edited by members 2 and 3. Each one writes only inside their own commented block.
