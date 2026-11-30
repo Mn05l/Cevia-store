@@ -1,0 +1,197 @@
+/* Google Fonts used in the Figma template (@import must stay the first rule) */
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400&family=Manrope:wght@400;500;600;700&family=Old+Standard+TT:wght@400&family=Playfair+Display:wght@700&family=Playfair+Display+SC:wght@400&family=Raleway:wght@400;700&display=swap');
+
+/*
+ * Heading font: the Figma template uses "Roslindale Deck Narrow Bold" (commercial, DJR).
+ * As agreed with the TA, we use a similar free Google font instead:
+ * Playfair Display Bold (high-contrast serif with sharp serifs).
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ------------------------------------------------------------------------
+     Typography — Font Families
+     ------------------------------------------------------------------------ */
+  --font-display: 'Playfair Display', Georgia, serif;                 /* Headings (replaces Roslindale Deck Narrow Bold) */
+  --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;       /* Body, UI, Buttons, FAQ */
+  --font-accent: 'Raleway', system-ui, -apple-system, sans-serif;     /* Eyebrows, Stats, Meta */
+  --font-nav: 'EB Garamond', Georgia, serif;                          /* Top Navigation Links */
+  --font-logo: 'Playfair Display SC', Georgia, serif;                 /* Brand Logo Wordmark */
+  --font-editorial: 'Old Standard TT', Georgia, serif;                /* Experience Caption */
+
+  /* ------------------------------------------------------------------------
+     Typography — Font Weights
+     ------------------------------------------------------------------------ */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* ------------------------------------------------------------------------
+     Typography — Font Sizes (from Figma type scale)
+     rem values assume the default 16px root size: never set font-size on html.
+     ------------------------------------------------------------------------ */
+  --text-xs: 0.625rem;        /* 10px — Service card captions */
+  --text-2xs-meta: 0.696rem;  /* 11.13px — Review timestamp */
+  --text-sm: 0.8125rem;       /* 13px — FAQ answer body */
+  --text-meta: 0.875rem;      /* 14px — Review subtitle & body (~13.92px–14.41px) */
+  --text-ui: 0.9375rem;       /* 15px — Buttons, FAQ questions, eyebrow alt */
+  --text-base: 1rem;          /* 16px — Body copy, service titles, footer links */
+  --text-eyebrow: 1.0625rem;  /* 17px — Section eyebrows ("About Us", etc.) */
+  --text-lg: 1.25rem;         /* 20px — Gallery card labels, copyright */
+  --text-lead: 1.3125rem;     /* 21px — Hero subtitle */
+  --text-nav: 1.375rem;       /* 22px — Header nav links */
+  --text-h4: 1.4375rem;       /* 22.81px — Sub-section heading */
+  --text-author: 1.55rem;     /* 24.83px — Testimonial author name */
+  --text-h3: 1.625rem;        /* 26px — Section titles ("What our clients say") */
+  --text-h2: 1.75rem;         /* 28px — Main section headings */
+  --text-logo: 2.5rem;        /* 40px — Logo wordmark */
+  --text-hero: 2.625rem;      /* 42px — Hero headline */
+  --text-stat: 2.75rem;       /* 43.91px — Experience stat ("35") */
+  --text-display: 3rem;       /* 48px — Location display ("Chuo-dori") */
+
+  /* ------------------------------------------------------------------------
+     Typography — Line Heights & Letter Spacing
+     ------------------------------------------------------------------------ */
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.85;
+  --leading-loose: 1.96;      /* 31.37px on 16px body */
+
+  --tracking-tight: -0.02em;  /* -0.44px to -0.55px on headings & nav */
+  --tracking-normal: 0;
+  --tracking-wide: 0.0625rem; /* 1px — Hero headline & subtitle */
+  --tracking-eyebrow: 0.1875rem; /* 3px — Section eyebrows */
+
+  /* ------------------------------------------------------------------------
+     Brand & Accent Colors (Shared)
+     ------------------------------------------------------------------------ */
+  --color-accent: #FEA500;          /* Primary gold — icons, stars, highlights */
+  --color-accent-text: #FFA600;     /* Eyebrow labels ("About Us", "Our Services") */
+  --color-accent-soft: #FFC964;     /* Warm gold accent border / stat frame */
+
+  /* ------------------------------------------------------------------------
+     Light Mode — Backgrounds & Surfaces
+     ------------------------------------------------------------------------ */
+  --color-bg-page: #F7F7F7;
+  --color-surface-subtle: rgba(120, 120, 120, 0.09);  /* FAQ items (#787878 @ 9%) */
+  --color-surface-card: rgba(29, 29, 29, 0.03);       /* Testimonial cards (#1D1D1D @ 3%) */
+  --color-surface-cta: rgba(29, 29, 29, 0.10);        /* Bottom CTA banner (#1D1D1D @ 10%) */
+  --color-surface-badge: #1D1D1D;                     /* Icon badges & square controls */
+  --color-surface-dot: rgba(29, 29, 29, 0.21);        /* Inactive carousel dots */
+  --color-bg-footer: #FFFFFF;                         /* Footer main surface */
+  --color-bg-footer-bar: #23262D;                     /* Footer copyright bar */
+
+  /* ------------------------------------------------------------------------
+     Light Mode — Text Colors
+     ------------------------------------------------------------------------ */
+  --color-text-primary: #1D1D1D;
+  --color-text-secondary: #1D1D1D;
+  --color-text-muted: #1D1D1D;
+  --color-text-faq-answer: #1D1D1D;
+  --color-text-placeholder: rgba(29, 29, 29, 0.56);   /* "Find your location" */
+  --color-text-stat: #2C2C2C;                         /* "35" / "Years of experience" */
+  --color-text-location: #9E9D9D;                     /* "Chuo-dori" display watermark */
+  --color-text-on-image: #FFFFFF;                     /* Hero & gallery card overlays */
+  --color-text-on-dark: #ECECEC;                      /* Service cards on dark image/bg */
+  --color-text-footer: #393C42;                       /* Footer links & contact info */
+  --color-text-copyright: #CFCFCF;                    /* Copyright bar text */
+
+  /* ------------------------------------------------------------------------
+     Light Mode — Buttons
+     ------------------------------------------------------------------------ */
+  --color-btn-primary-bg: #1D1D1D;
+  --color-btn-primary-text: #FFFFFF;
+  --color-btn-header-bg: #FFFFFF;
+  --color-btn-header-text: #23262D;
+
+  /* ------------------------------------------------------------------------
+     Light Mode — Borders & Dividers
+     ------------------------------------------------------------------------ */
+  --color-border: #1D1D1D;
+  --color-border-subtle: #1D1D1D;
+  --color-border-badge: #1D1D1D;
+  --color-border-header: rgba(255, 255, 255, 0.14);
+
+  /* ------------------------------------------------------------------------
+     Overlays & Gradients (Shared)
+     ------------------------------------------------------------------------ */
+  --overlay-image-light: rgba(0, 0, 0, 0.20);
+  --overlay-image-medium: rgba(0, 0, 0, 0.35);
+  --overlay-image-dark: rgba(0, 0, 0, 0.38);
+  --overlay-image-strong: rgba(0, 0, 0, 0.58);
+  --gradient-hero: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.81) 0%,
+    rgba(255, 255, 255, 0) 52%,
+    rgba(0, 0, 0, 1) 100%
+  );
+  --gradient-radial-scrim: radial-gradient(
+    circle,
+    rgba(0, 0, 0, 0.34) 25%,
+    rgba(89, 92, 94, 0) 100%
+  );
+
+  /* ------------------------------------------------------------------------
+     Feedback (not from Figma)
+     ------------------------------------------------------------------------ */
+  --color-error: #D93025;
+
+  /* ------------------------------------------------------------------------
+     Layout Dimensions (Figma frame size)
+     ------------------------------------------------------------------------ */
+  --page-width: 1280px;
+  --page-height: 4888px;
+
+  /* ---- Tokens added by member 2 (header / hero) ---- */
+
+  /* ---- Tokens added by member 3 (sections / footer) ---- */
+}
+
+/* ==========================================================================
+   Dark Mode — activated by <html data-theme="dark">
+   Keep this block AFTER :root (same specificity, so the later one wins).
+   ========================================================================== */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Backgrounds & Surfaces */
+  --color-bg-page: #23262D;
+  --color-surface-subtle: rgba(255, 255, 255, 0.09);  /* FAQ items (#FFFFFF @ 9%) */
+  --color-surface-card: rgba(255, 255, 255, 0.24);    /* Testimonial cards (#FFFFFF @ 24%) */
+  --color-surface-cta: rgba(255, 255, 255, 0.10);     /* Bottom CTA banner (#FFFFFF @ 10%) */
+  --color-surface-badge: #FFFFFF;                     /* Icon badges & square controls */
+  --color-surface-dot: rgba(255, 255, 255, 0.21);     /* Inactive carousel dots */
+  --color-bg-footer: #FFFFFF;
+  --color-bg-footer-bar: #23262D;
+
+  /* Text Colors */
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #F5F5F5;                    /* About section heading & copy */
+  --color-text-muted: #ECECEC;                        /* Service cards & secondary headings */
+  --color-text-faq-answer: #B6B6B6;                   /* Expanded FAQ answer copy */
+  --color-text-placeholder: rgba(255, 255, 255, 0.56);
+  --color-text-stat: #FFFFFF;
+  --color-text-location: #FFFFFF;
+  --color-text-on-image: #FFFFFF;
+  --color-text-on-dark: #ECECEC;
+  --color-text-footer: #393C42;
+  --color-text-copyright: #CFCFCF;
+
+  /* Buttons */
+  --color-btn-primary-bg: #FFFFFF;
+  --color-btn-primary-text: #000000;
+  --color-btn-header-bg: #FFFFFF;
+  --color-btn-header-text: #23262D;
+
+  /* Borders & Dividers */
+  --color-border: #FFFFFF;
+  --color-border-subtle: #C6C6C6;                     /* Circular outline buttons (#F0F0F0 / #C6C6C6) */
+  --color-border-badge: #EAEAEA;                      /* Badge border stroke */
+  --color-border-header: rgba(255, 255, 255, 0.14);
+
+  /* Feedback */
+  --color-error: #F28B82;                             /* lighter red so it stays readable on the dark background */
+}
