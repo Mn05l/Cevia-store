@@ -1,0 +1,28 @@
+/* Disabled button */
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Keyboard focus */
+.btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Form validation */
+.form-input.is-invalid {
+  border-color: #D93025;
+}
+
+.form-error {
+  font-size: var(--text-sm);
+  color: #D93025;
+  min-height: 1em;
+}
+
+textarea.form-input {
+  resize: vertical;
+  min-height: 96px;
+}
