@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEVIA | Perfume Store</title>
+   
+    <script src="js/theme.js"></script>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/hero.css">
+</head>
+
+<body>
+    <!-- Member 2 -->
+    <header class="site-header">
+        <a href="index.html" class="logo">
+            <img src="assets/images/logo/cevia-logo.png" alt="CEVIA Logo">
+        </a>
+
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about.html">About</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </nav>
+        <div class="header-actions">
+
+            <button
+                class="theme-toggle"
+                type="button"
+                onclick="toggleTheme()"
+                aria-label="Toggle theme">
+                ☾
+            </button>
+            <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+                Cart
+                <span data-cart-count>0</span>
+            </a>
+            <a href="shop.html" class="header-btn">
+                Shop Now
+            </a>
+        </div>
+    </header>
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                Discover Your Signature Scent
+            </h1>
+            <p class="hero-description">
+                A scent that feels like you.
+            </p>
+        </div>
+
+        <a href="#featured-products"
+           class="scroll-indicator"
+           aria-label="Scroll to featured products">
+            ↓
+        </a>
+    </section>
+    <!-- End Member 2 -->
+
+    <!-- Member 3 -->
+
+    <script src="js/products.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/home.js"></script>
+    <script>
+        const themeButton = document.querySelector('.theme-toggle');
+
+        function updateThemeIcon(theme) {
+            themeButton.textContent = theme === 'dark' ? '☀' : '☾';
+        }
+
+        updateThemeIcon(getCurrentTheme());
+
+        document.addEventListener('themechange', (event) => {
+            updateThemeIcon(event.detail.theme);
+        });
+    </script>
+</body>
+</html>
