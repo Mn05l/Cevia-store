@@ -1,10 +1,3 @@
-/* ==========================================================================
-   Cevia — Cart & LocalStorage Helpers
-   Owner: member 1
-   Cart shape: [{ id: 3, qty: 2 }]  (details come from products.js)
-   Header badge: <span data-cart-count>0</span>  (updates automatically)
-   ========================================================================== */
-
 const CART_KEY = 'cevia_cart';
 
 function getCart() {
