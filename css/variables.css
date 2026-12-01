@@ -148,6 +148,13 @@
   /* ---- Tokens added by member 2 (header / hero) ---- */
 
   /* ---- Tokens added by member 3 (sections / footer) ---- */
+
+/* Member 3 spacing tokens */
+--section-padding: 5rem 4%;
+--spacing-xl: 3rem;
+--spacing-lg: 1.5rem;
+--spacing-sm: 0.75rem;
+
 }
 
 /* ==========================================================================
