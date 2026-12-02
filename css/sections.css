@@ -16,8 +16,10 @@
 }
 
 .section-eyebrow {
+    color: var(--color-accent-text);
     font-family: var(--font-accent);
-    font-size: var(--text-ui);
+    font-size: var(--text-eyebrow);
+    letter-spacing: var(--tracking-eyebrow);
 }
 
 
@@ -380,7 +382,7 @@
 .testimonial-stars {
     color: var(--color-accent);
     letter-spacing: var(--tracking-wide);
-    margin-bottom: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
 }
 
 .testimonial-card p {
@@ -447,7 +449,8 @@
     background-position: center;
     background-repeat: no-repeat;
     border: 1px solid var(--color-border-subtle);
-    border-radius: var(--radius-md);
+    border-radius: 8px;
+    /*border-radius: var(--radius-md);*/
     overflow: hidden;
     transition: transform 0.3s ease;
 }

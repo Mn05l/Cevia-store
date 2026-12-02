@@ -148,7 +148,7 @@
     width: 100%;
     background: var(--color-bg-footer);
     color: var(--color-text-footer);
-    padding: var(--spacing-xl) 4% 0;
+    padding: var(--spacing-xl) 0 0;
 }
 
 .footer-content {
@@ -157,7 +157,7 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: var(--spacing-xl);
-    padding-bottom: var(--spacing-xl);
+    padding: 0 4% var(--spacing-xl);
 }
 
 .footer-brand h2,
