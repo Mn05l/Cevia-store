@@ -148,30 +148,44 @@
   /* ---- Tokens added by member 2 (header / hero) ---- */
 
   /* ---- Tokens added by member 3 (sections / footer) ---- */
+
+/* Member 3 spacing tokens */
+--section-padding: 5rem 4%;
+--spacing-xl: 3rem;
+--spacing-lg: 1.5rem;
+--spacing-sm: 0.75rem;
+--radius-md: 0.5rem;
+--spacing-md: 1rem;
 }
+
+
+
+
 
 /* ==========================================================================
    Dark Mode — activated by <html data-theme="dark">
    Keep this block AFTER :root (same specificity, so the later one wins).
    ========================================================================== */
+
+
 [data-theme='dark'] {
   color-scheme: dark;
 
   /* Backgrounds & Surfaces */
   --color-bg-page: #23262D;
-  --color-surface-subtle: rgba(255, 255, 255, 0.09);  /* FAQ items (#FFFFFF @ 9%) */
-  --color-surface-card: rgba(255, 255, 255, 0.24);    /* Testimonial cards (#FFFFFF @ 24%) */
-  --color-surface-cta: rgba(255, 255, 255, 0.10);     /* Bottom CTA banner (#FFFFFF @ 10%) */
-  --color-surface-badge: #FFFFFF;                     /* Icon badges & square controls */
-  --color-surface-dot: rgba(255, 255, 255, 0.21);     /* Inactive carousel dots */
+  --color-surface-subtle: rgba(255, 255, 255, 0.09);
+  --color-surface-card: rgba(255, 255, 255, 0.24);
+  --color-surface-cta: rgba(255, 255, 255, 0.10);
+  --color-surface-badge: #FFFFFF;
+  --color-surface-dot: rgba(255, 255, 255, 0.21);
   --color-bg-footer: #FFFFFF;
   --color-bg-footer-bar: #23262D;
 
   /* Text Colors */
   --color-text-primary: #FFFFFF;
-  --color-text-secondary: #F5F5F5;                    /* About section heading & copy */
-  --color-text-muted: #ECECEC;                        /* Service cards & secondary headings */
-  --color-text-faq-answer: #B6B6B6;                   /* Expanded FAQ answer copy */
+  --color-text-secondary: #F5F5F5;
+  --color-text-muted: #ECECEC;
+  --color-text-faq-answer: #B6B6B6;
   --color-text-placeholder: rgba(255, 255, 255, 0.56);
   --color-text-stat: #FFFFFF;
   --color-text-location: #FFFFFF;
@@ -188,10 +202,10 @@
 
   /* Borders & Dividers */
   --color-border: #FFFFFF;
-  --color-border-subtle: #C6C6C6;                     /* Circular outline buttons (#F0F0F0 / #C6C6C6) */
-  --color-border-badge: #EAEAEA;                      /* Badge border stroke */
+  --color-border-subtle: #C6C6C6;
+  --color-border-badge: #EAEAEA;
   --color-border-header: rgba(255, 255, 255, 0.14);
 
   /* Feedback */
-  --color-error: #F28B82;                             /* lighter red so it stays readable on the dark background */
+  --color-error: #F28B82;
 }
