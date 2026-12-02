@@ -161,44 +161,45 @@
    Dark Mode — activated by <html data-theme="dark">
    Keep this block AFTER :root (same specificity, so the later one wins).
    ========================================================================== */
+
 [data-theme='dark'] {
   color-scheme: dark;
 
   /* Backgrounds & Surfaces */
-  --color-bg-page: #23262D;
-  --color-surface-subtle: rgba(255, 255, 255, 0.09);  /* FAQ items (#FFFFFF @ 9%) */
-  --color-surface-card: rgba(255, 255, 255, 0.24);    /* Testimonial cards (#FFFFFF @ 24%) */
-  --color-surface-cta: rgba(255, 255, 255, 0.10);     /* Bottom CTA banner (#FFFFFF @ 10%) */
-  --color-surface-badge: #FFFFFF;                     /* Icon badges & square controls */
-  --color-surface-dot: rgba(255, 255, 255, 0.21);     /* Inactive carousel dots */
-  --color-bg-footer: #FFFFFF;
-  --color-bg-footer-bar: #23262D;
+  --color-bg-page: #0B0B0B;
+  --color-surface-subtle: #191510;
+  --color-surface-card: #17130D;
+  --color-surface-cta: #19140B;
+  --color-surface-badge: #FEA500;
+  --color-surface-dot: rgba(254, 165, 0, 0.35);
+  --color-bg-footer: #0B0B0B;
+  --color-bg-footer-bar: #000000;
 
   /* Text Colors */
   --color-text-primary: #FFFFFF;
-  --color-text-secondary: #F5F5F5;                    /* About section heading & copy */
-  --color-text-muted: #ECECEC;                        /* Service cards & secondary headings */
-  --color-text-faq-answer: #B6B6B6;                   /* Expanded FAQ answer copy */
+  --color-text-secondary: #F5E8CE;
+  --color-text-muted: #C8BFAF;
+  --color-text-faq-answer: #D0C5B2;
   --color-text-placeholder: rgba(255, 255, 255, 0.56);
-  --color-text-stat: #FFFFFF;
-  --color-text-location: #FFFFFF;
+  --color-text-stat: #FEA500;
+  --color-text-location: #FEA500;
   --color-text-on-image: #FFFFFF;
-  --color-text-on-dark: #ECECEC;
-  --color-text-footer: #393C42;
-  --color-text-copyright: #CFCFCF;
+  --color-text-on-dark: #F5E8CE;
+  --color-text-footer: #F5E8CE;
+  --color-text-copyright: #C8BFAF;
 
   /* Buttons */
-  --color-btn-primary-bg: #FFFFFF;
-  --color-btn-primary-text: #000000;
-  --color-btn-header-bg: #FFFFFF;
-  --color-btn-header-text: #23262D;
+  --color-btn-primary-bg: #FEA500;
+  --color-btn-primary-text: #0B0B0B;
+  --color-btn-header-bg: #FEA500;
+  --color-btn-header-text: #0B0B0B;
 
   /* Borders & Dividers */
-  --color-border: #FFFFFF;
-  --color-border-subtle: #C6C6C6;                     /* Circular outline buttons (#F0F0F0 / #C6C6C6) */
-  --color-border-badge: #EAEAEA;                      /* Badge border stroke */
-  --color-border-header: rgba(255, 255, 255, 0.14);
+  --color-border: #FEA500;
+  --color-border-subtle: rgba(254, 165, 0, 0.45);
+  --color-border-badge: #FEA500;
+  --color-border-header: rgba(254, 165, 0, 0.25);
 
   /* Feedback */
-  --color-error: #F28B82;                             /* lighter red so it stays readable on the dark background */
+  --color-error: #F28B82;
 }
