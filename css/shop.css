@@ -1,0 +1,336 @@
+/* ==========================================================================
+   Cevia — Shop page
+   Owner: member 4
+   Only variables from variables.css are used for colors, fonts and font sizes.
+   ========================================================================== */
+
+/* The shared header is position:absolute (it floats over the landing-page hero
+   image), so this page starts with the same kind of band: the landing hero
+   picture + the same shared gradient. The header text stays readable in both
+   themes, and the band never has the same color as the page background.
+   (Temporary until/unless the team adds a shared ".site-header--solid".) */
+.shop-hero {
+  background-color: var(--color-bg-footer-bar); /* shown while the image loads */
+  background-image:
+    linear-gradient(var(--overlay-image-medium), var(--overlay-image-medium)),
+    var(--gradient-hero),
+    url("../assets/images/hero/hero-perfume.jpg");
+  background-size: cover;
+  background-position: center 70%;
+  background-repeat: no-repeat;
+  color: var(--color-text-on-image);
+  text-align: center;
+  padding: 11rem 4% var(--spacing-xl);
+}
+
+.shop-hero h1 {
+  color: var(--color-text-on-image);
+  font-size: var(--text-hero);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-wide);
+  margin-bottom: var(--spacing-md);
+}
+
+.shop-eyebrow {
+  margin: 0 0 var(--spacing-sm);
+  color: var(--color-accent);
+  font-family: var(--font-accent);
+  font-size: var(--text-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+
+.shop-intro {
+  max-width: 40rem;
+  margin: 0 auto;
+  color: var(--color-text-on-image);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+}
+
+/* ---------- Search and filters ---------- */
+
+.shop-toolbar {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: var(--spacing-xl) 4% var(--spacing-lg);
+}
+
+.shop-form {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
+  gap: var(--spacing-md);
+  align-items: end;
+}
+
+/* .form-group (shared) adds a bottom margin: the grid gap replaces it here */
+.shop-field {
+  margin-bottom: 0;
+}
+
+.shop-field-reset {
+  display: flex;
+}
+
+/* Native option lists do not inherit the transparent background of the select,
+   so give them real theme colors (otherwise white-on-white in dark mode). */
+.shop-select option {
+  background-color: var(--color-bg-page);
+  color: var(--color-text-primary);
+}
+
+/* The shared focus color (gold) is too faint on the light background.
+   Inside the shop toolbar we use the border color, which has strong
+   contrast in both themes. */
+.shop-toolbar .form-input:focus,
+.shop-toolbar .form-input:focus-visible {
+  border-color: var(--color-border);
+  outline: 2px solid var(--color-border);
+  outline-offset: 2px;
+}
+
+.shop-toolbar .btn:focus-visible,
+.shop-empty .btn:focus-visible {
+  outline: 2px solid var(--color-border);
+  outline-offset: 2px;
+}
+
+.shop-count {
+  margin: var(--spacing-lg) 0 0;
+  font-size: var(--text-meta);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Product grid ---------- */
+
+.shop-results {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 4% 5rem;
+}
+
+.shop-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-md);
+}
+
+/* The "hidden" attribute must win over the display rules above and below */
+.shop-grid[hidden],
+.shop-empty[hidden] {
+  display: none;
+}
+
+/* Card: full picture on top, solid info strip underneath (the bottle is never
+   covered by text). Same 254 / 373 proportion as the landing-page card, but the
+   strip grows with its content, so it also works on narrow phones.
+   Own class names, so nothing shared is touched.
+
+   The strip colors are three local variables, so they are easy to change.
+   The strip uses a soft tinted surface in each theme (never the page color
+   itself, so it does not melt into the page), and the normal text color of the
+   theme. IMPORTANT: its background is semi-transparent, so it must be applied
+   once only (on .shop-card-info, not also on .shop-card). */
+.shop-card {
+  --shop-strip-bg: var(--color-surface-cta);
+  --shop-strip-text: var(--color-text-primary);
+  --shop-strip-price: var(--color-text-primary);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 254 / 373;
+  overflow: hidden;
+  color: var(--shop-strip-text);
+}
+
+[data-theme='dark'] .shop-card {
+  --shop-strip-bg: var(--color-surface-card);
+}
+
+.shop-card-media {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.shop-card-media img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.shop-card:hover .shop-card-media img {
+  transform: scale(1.04);
+}
+
+.shop-card:focus-visible {
+  outline: 3px solid var(--color-border);
+  outline-offset: 3px;
+}
+
+.shop-card-info {
+  flex: none;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--shop-strip-bg);
+}
+
+/* Name: up to 2 lines (always reserves 2 lines, so the strips of neighbouring
+   cards stay aligned); one line on wide screens, see the media query below. */
+.shop-card-info h2 {
+  margin: 0 0 2px;
+  color: var(--shop-strip-text);
+  font-size: var(--text-ui);
+  line-height: var(--leading-snug);
+  min-height: calc(2em * var(--leading-snug));
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.shop-card-meta {
+  margin: 0 0 2px;
+  color: var(--shop-strip-text);
+  font-size: var(--text-sm);
+  text-transform: capitalize;
+}
+
+.shop-card-price {
+  margin: 0;
+  color: var(--shop-strip-price);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--text-ui);
+}
+
+/* Out of stock: dimmed picture + badge (button colors have strong contrast
+   in both themes). The card stays clickable so details can still be viewed. */
+.shop-card.is-out-of-stock .shop-card-media img {
+  opacity: 0.55;
+  filter: grayscale(1);
+}
+
+.shop-card-badge {
+  position: absolute;
+  z-index: 1;
+  top: var(--spacing-sm);
+  left: var(--spacing-sm);
+  padding: 4px 10px;
+  background-color: var(--color-btn-primary-bg);
+  color: var(--color-btn-primary-text);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-md);
+}
+
+/* ---------- Empty state ---------- */
+
+.shop-empty {
+  max-width: 32rem;
+  margin: var(--spacing-lg) auto 0;
+  padding: var(--spacing-xl) var(--spacing-lg);
+  text-align: center;
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.shop-empty h2 {
+  font-size: var(--text-h3);
+  margin-bottom: var(--spacing-sm);
+}
+
+.shop-empty p {
+  margin: 0 0 var(--spacing-lg);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (min-width: 769px) {
+  .shop-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-lg);
+  }
+
+  .shop-card-info h2 {
+    min-height: 0;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .shop-form {
+    grid-template-columns: 1fr 1fr 1fr auto;
+  }
+
+  .shop-field-search {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1025px) {
+  .shop-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .shop-card-info h2 {
+    font-size: var(--text-base);
+  }
+}
+
+@media (max-width: 768px) {
+  .shop-card {
+    aspect-ratio: 254 / 420;
+  }
+
+  .shop-hero {
+    padding-top: 9.5rem;
+  }
+
+  .shop-hero h1 {
+    font-size: var(--text-h2);
+  }
+
+  .shop-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .shop-field-search,
+  .shop-field-sort {
+    grid-column: 1 / -1;
+  }
+
+  .shop-field-reset {
+    grid-column: 1 / -1;
+  }
+
+  .shop-field-reset .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 359px) {
+  .shop-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shop-card-media img {
+    transition: none;
+  }
+
+  .shop-card:hover .shop-card-media img {
+    transform: none;
+  }
+}

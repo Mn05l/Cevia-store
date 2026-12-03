@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | CEVIA Perfume Store</title>
+
+    <link rel="icon" type="image/png" href="assets/images/logo/favicon.png?v=2">
+
+    <script src="js/theme.js"></script>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/shop.css">
+</head>
+
+<body>
+    <!-- Header: same markup as index.html (shared block, owned by member 2) -->
+    <header class="site-header">
+        <a href="index.html" class="logo">
+            <img src="assets/images/logo/cevia-logo.png" alt="CEVIA Logo">
+        </a>
+
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="shop.html" aria-current="page">Shop</a>
+            <a href="about.html">About</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </nav>
+        <div class="header-actions">
+            <button
+                class="theme-toggle"
+                type="button"
+                onclick="toggleTheme()"
+                aria-label="Toggle theme">
+                ☾
+            </button>
+            <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+                Cart
+                <span data-cart-count>0</span>
+            </a>
+            <a href="shop.html" class="header-btn">
+                Shop Now
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Member 4: shop page -->
+        <section class="shop-hero">
+            <p class="shop-eyebrow">Our Collection</p>
+            <h1>Find Your Signature Scent</h1>
+            <p class="shop-intro">Search by name, or narrow the collection by gender and fragrance family.</p>
+        </section>
+
+        <section class="shop-toolbar" aria-label="Search and filter fragrances">
+            <form class="shop-form" id="shop-form" role="search" autocomplete="off">
+                <div class="form-group shop-field shop-field-search">
+                    <label class="form-label" for="shop-search">Search by name</label>
+                    <input
+                        class="form-input"
+                        type="search"
+                        id="shop-search"
+                        name="q"
+                        placeholder="e.g. Dior, Oud, Santal"
+                        autocomplete="off">
+                </div>
+
+                <div class="form-group shop-field">
+                    <label class="form-label" for="shop-gender">Gender</label>
+                    <select class="form-input shop-select" id="shop-gender" name="gender" autocomplete="off">
+                        <option value="all">All genders</option>
+                        <!-- options are added by js/shop.js from GENDERS -->
+                    </select>
+                </div>
+
+                <div class="form-group shop-field">
+                    <label class="form-label" for="shop-category">Fragrance family</label>
+                    <select class="form-input shop-select" id="shop-category" name="category" autocomplete="off">
+                        <option value="all">All families</option>
+                        <!-- options are added by js/shop.js from CATEGORIES -->
+                    </select>
+                </div>
+
+                <div class="form-group shop-field shop-field-sort">
+                    <label class="form-label" for="shop-sort">Sort by</label>
+                    <select class="form-input shop-select" id="shop-sort" name="sort" autocomplete="off">
+                        <option value="default">Default</option>
+                        <option value="name-asc">Name: A to Z</option>
+                        <option value="name-desc">Name: Z to A</option>
+                        <option value="price-asc">Price: low to high</option>
+                        <option value="price-desc">Price: high to low</option>
+                    </select>
+                </div>
+
+                <div class="shop-field shop-field-reset">
+                    <button class="btn btn-outline" type="button" id="shop-reset">Reset</button>
+                </div>
+            </form>
+
+            <p class="shop-count" id="shop-count" aria-live="polite"></p>
+        </section>
+
+        <section class="shop-results" aria-label="Fragrances">
+            <ul class="shop-grid" id="shop-grid">
+                <!-- product cards are added by js/shop.js -->
+            </ul>
+
+            <div class="shop-empty" id="shop-empty" hidden>
+                <h2>No fragrances found</h2>
+                <p>Try a different name, or clear the filters to see the whole collection.</p>
+                <button class="btn" type="button" id="shop-empty-reset">Clear search and filters</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer: same markup as index.html (shared block, owned by member 3) -->
+    <footer class="site-footer">
+        <div class="footer-content">
+
+            <div class="footer-brand">
+                <h2>CEVIA</h2>
+                <p>Discover the fragrance that defines you.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About Us</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms &amp; Conditions</a>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p>Email: info@cevia.com</p>
+                <p>Egypt</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 CEVIA. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/shop.js"></script>
+</body>
+</html>
