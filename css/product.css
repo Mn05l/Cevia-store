@@ -1,0 +1,142 @@
+.product-header.site-header {
+  position: relative;
+  background-color: var(--color-bg-footer-bar);
+  flex-wrap: wrap;
+  gap: var(--spacing-md) var(--spacing-lg);
+}
+
+.product-header::after {
+  content: none;
+}
+
+.product-header .main-nav {
+  flex-wrap: wrap;
+  gap: var(--spacing-sm) var(--spacing-lg);
+}
+
+.product-header .cart-link [data-cart-count] {
+  margin-inline-start: 0.25rem;
+}
+
+.product-page {
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding: var(--spacing-lg) 4% var(--spacing-xl);
+}
+
+.product-back {
+  display: inline-block;
+  margin-bottom: var(--spacing-lg);
+  font-size: var(--text-ui);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.product-detail:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(var(--spacing-lg), 5vw, 4rem);
+}
+
+.product-media {
+  display: grid;
+  place-items: center;
+  padding: var(--spacing-md);
+  background-color: var(--color-surface-subtle);
+  border-radius: var(--radius-md);
+}
+
+.product-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 34rem;
+  object-fit: contain;
+}
+
+.product-info h1,
+.product-empty h1 {
+  font-size: var(--text-hero);
+  line-height: var(--leading-tight);
+}
+
+.product-description {
+  max-width: 44ch;
+  margin: var(--spacing-md) 0 var(--spacing-lg);
+  color: var(--color-text-secondary);
+  line-height: var(--leading-relaxed);
+}
+
+.product-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md) var(--spacing-xl);
+  margin: 0;
+  padding-block: var(--spacing-md);
+  border-block: 1px solid var(--color-surface-dot);
+}
+
+.product-specs dt {
+  color: var(--color-text-muted);
+  font-size: var(--text-meta);
+}
+
+.product-specs dd {
+  margin: 0.25rem 0 0;
+  font-weight: var(--font-weight-bold);
+  text-transform: capitalize;
+}
+
+.product-purchase {
+  margin-top: var(--spacing-lg);
+}
+
+.product-price,
+.product-availability,
+.product-feedback {
+  margin: 0;
+}
+
+.product-price {
+  font-size: var(--text-h4);
+  font-weight: var(--font-weight-bold);
+}
+
+.product-availability {
+  margin-block: 0.25rem var(--spacing-sm);
+  color: var(--color-text-muted);
+  font-size: var(--text-meta);
+}
+
+.product-feedback {
+  color: var(--color-text-muted);
+  font-size: var(--text-meta);
+}
+
+.product-feedback:not(:empty) {
+  margin-top: var(--spacing-sm);
+}
+
+.product-empty {
+  padding-block: var(--spacing-xl);
+}
+
+@media (max-width: 768px) {
+  .product-detail:not([hidden]) {
+    grid-template-columns: 1fr;
+  }
+
+  .product-media img {
+    max-height: 26rem;
+  }
+
+  .product-info h1,
+  .product-empty h1 {
+    font-size: var(--text-h2);
+  }
+
+  .product-purchase .btn {
+    width: 100%;
+  }
+}
