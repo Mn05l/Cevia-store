@@ -276,9 +276,10 @@
   }
 
   function generateOrderRef() {
+    const year = new Date().getFullYear();
     const stamp = String(Date.now()).slice(-4);
     const rand = String(Math.floor(1000 + Math.random() * 9000));
-    return `CEV-2026-${stamp}${rand.slice(0, 2)}`;
+    return `CEV-${year}-${stamp}${rand.slice(0, 2)}`;
   }
 
   function saveOrder(order) {
@@ -323,6 +324,7 @@
     const form = document.getElementById('checkout-form');
     const listEl = document.getElementById('checkout-items');
     const noticeEl = document.getElementById('checkout-notice');
+    const headingEl = document.getElementById('checkout-heading');
     const backLink = document.getElementById('checkout-back-link');
     const subtotalEl = document.getElementById('checkout-subtotal');
     const shippingEl = document.getElementById('checkout-shipping');
@@ -418,12 +420,14 @@
       }
 
       if (items.length === 0) {
+        if (headingEl) headingEl.hidden = true;
         contentEl.hidden = true;
         emptyEl.hidden = false;
         listEl.replaceChildren();
         return null;
       }
 
+      if (headingEl) headingEl.hidden = false;
       emptyEl.hidden = true;
       contentEl.hidden = false;
 
@@ -559,8 +563,7 @@
       confirmList.replaceChildren(confirmFrag);
 
       showNotice(noticeEl, '');
-      const checkoutHeading = document.getElementById('checkout-heading');
-      if (checkoutHeading) checkoutHeading.hidden = true;
+      if (headingEl) headingEl.hidden = true;
       if (backLink) backLink.hidden = true;
       contentEl.hidden = true;
       emptyEl.hidden = true;

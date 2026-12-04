@@ -88,6 +88,8 @@
   color: var(--color-text-primary);
 }
 
+.cart-back[hidden],
+.cart-heading[hidden],
 .cart-notice[hidden],
 .cart-empty[hidden],
 .cart-layout[hidden] {
