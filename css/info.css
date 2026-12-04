@@ -279,3 +279,212 @@
   gap: var(--spacing-md);
   flex-shrink: 0;
 }
+
+/* Legal pages (Terms & Privacy) */
+.legal-header {
+  padding-bottom: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+  border-bottom: 1px solid var(--color-surface-dot);
+}
+
+.legal-header h1 {
+  font-size: var(--text-hero);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  margin-bottom: var(--spacing-sm);
+}
+
+.legal-meta {
+  margin: 0;
+  font-size: var(--text-meta);
+  color: var(--color-text-faq-answer);
+}
+
+.legal-layout {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: clamp(var(--spacing-lg), 6vw, 5rem);
+  align-items: start;
+}
+
+.legal-toc {
+  position: sticky;
+  top: var(--spacing-lg);
+  padding-right: var(--spacing-md);
+}
+
+.toc-label {
+  margin: 0 0 var(--spacing-md);
+  font-family: var(--font-accent);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-accent-text);
+}
+
+.legal-toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.legal-toc a {
+  display: block;
+  font-size: var(--text-meta);
+  color: var(--color-text-faq-answer);
+  padding: 4px 0;
+}
+
+.legal-toc a:hover {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.legal-body {
+  max-width: 62ch;
+}
+
+.legal-section {
+  padding-bottom: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+  border-bottom: 1px solid var(--color-surface-dot);
+  scroll-margin-top: var(--spacing-lg);
+}
+
+.legal-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.legal-section h2 {
+  font-size: var(--text-h3);
+  line-height: var(--leading-snug);
+  margin-bottom: var(--spacing-md);
+}
+
+.legal-section p {
+  margin: 0 0 var(--spacing-md);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-faq-answer);
+}
+
+.legal-section p:last-child {
+  margin-bottom: 0;
+}
+
+.legal-section ul {
+  margin: 0 0 var(--spacing-md);
+  padding-left: 1.25rem;
+  color: var(--color-text-faq-answer);
+  line-height: var(--leading-relaxed);
+}
+
+.legal-section li + li {
+  margin-top: 6px;
+}
+
+.legal-section a {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.legal-section a:hover {
+  color: var(--color-accent);
+}
+
+.legal-section code {
+  padding: 2px 6px;
+  background-color: var(--color-surface-subtle);
+  font-size: var(--text-meta);
+  color: var(--color-text-primary);
+}
+
+/* Focus states */
+.info-page a:focus-visible,
+.info-page .btn:focus-visible {
+  outline: 2px solid var(--color-border);
+  outline-offset: 2px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .about-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-xl);
+  }
+
+  .about-media img {
+    max-height: 28rem;
+  }
+
+  .pillars-grid,
+  .editorial-triptych {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-lg);
+  }
+
+  .triptych-card {
+    aspect-ratio: 4 / 3;
+  }
+
+  .about-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .legal-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-xl);
+  }
+
+  .legal-toc {
+    position: static;
+    padding: 0 0 var(--spacing-lg);
+    border-bottom: 1px solid var(--color-surface-dot);
+  }
+}
+
+@media (max-width: 600px) {
+  .info-page {
+    margin: var(--spacing-lg) auto var(--spacing-xl);
+  }
+
+  .about-copy h1,
+  .legal-header h1 {
+    font-size: var(--text-h2);
+  }
+
+  .about-stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-lg);
+  }
+
+  .about-cta {
+    padding: var(--spacing-lg);
+  }
+
+  .about-cta-actions {
+    width: 100%;
+  }
+
+  .about-cta-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .triptych-card img {
+    transition: none;
+  }
+
+  .triptych-card:hover img {
+    transform: none;
+  }
+}
