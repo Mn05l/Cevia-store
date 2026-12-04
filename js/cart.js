@@ -2,6 +2,8 @@
   const SHIPPING_FEE = 150;
   const FREE_SHIPPING_THRESHOLD = 10000;
   const MAX_ITEM_QTY = 99;
+  const ORDERS_KEY = 'cevia_orders';
+  const SESSION_KEY = 'cevia_user';
 
   function resolveCartItems() {
     const rawCart = getCart();
@@ -232,5 +234,337 @@
     render();
   }
 
+  function buildCheckoutItemRow({ product, qty }) {
+    const li = document.createElement('li');
+    li.className = 'checkout-item';
+
+    const img = document.createElement('img');
+    img.className = 'checkout-item-thumb';
+    img.src = product.image;
+    img.alt = `${product.name} perfume bottle`;
+    img.width = 848;
+    img.height = 1264;
+
+    const info = document.createElement('div');
+    info.className = 'checkout-item-info';
+
+    const name = document.createElement('p');
+    name.className = 'checkout-item-name';
+    name.textContent = product.name;
+
+    const meta = document.createElement('p');
+    meta.className = 'checkout-item-meta';
+    meta.textContent = `${product.size} × ${qty}`;
+
+    info.append(name, meta);
+
+    const price = document.createElement('p');
+    price.className = 'checkout-item-price';
+    price.textContent = formatPrice(product.price * qty);
+
+    li.append(img, info, price);
+    return li;
+  }
+
+  function setFieldError(input, errorEl, message) {
+    if (!input || !errorEl) return;
+    const hasError = Boolean(message);
+    input.classList.toggle('is-invalid', hasError);
+    input.setAttribute('aria-invalid', hasError ? 'true' : 'false');
+    errorEl.textContent = message || '';
+  }
+
+  function generateOrderRef() {
+    const stamp = String(Date.now()).slice(-4);
+    const rand = String(Math.floor(1000 + Math.random() * 9000));
+    return `CEV-2026-${stamp}${rand.slice(0, 2)}`;
+  }
+
+  function saveOrder(order) {
+    try {
+      const existing = JSON.parse(localStorage.getItem(ORDERS_KEY));
+      const orders = Array.isArray(existing) ? existing : [];
+      orders.unshift(order);
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(orders.slice(0, 20)));
+    } catch (error) {}
+  }
+
+  function getSignedInUser() {
+    try {
+      const user = JSON.parse(localStorage.getItem(SESSION_KEY));
+      return user && typeof user === 'object' ? user : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function isValidExpiry(value) {
+    const match = /^(\d{2})\s*\/\s*(\d{2})$/.exec(value.trim());
+    if (!match) return false;
+    const month = Number(match[1]);
+    const year = 2000 + Number(match[2]);
+    if (month < 1 || month > 12) return false;
+
+    const now = new Date();
+    const currentYear = now.getFullYear();
+    const currentMonth = now.getMonth() + 1;
+    return year > currentYear || (year === currentYear && month >= currentMonth);
+  }
+
+  function initCheckoutPage() {
+    const contentEl = document.getElementById('checkout-content');
+    const emptyEl = document.getElementById('checkout-empty');
+    const confirmationEl = document.getElementById('checkout-confirmation');
+    const form = document.getElementById('checkout-form');
+    const listEl = document.getElementById('checkout-items');
+    const noticeEl = document.getElementById('checkout-notice');
+    const backLink = document.getElementById('checkout-back-link');
+    const subtotalEl = document.getElementById('checkout-subtotal');
+    const shippingEl = document.getElementById('checkout-shipping');
+    const totalEl = document.getElementById('checkout-total');
+    const cardFieldsEl = document.getElementById('card-fields');
+    const formErrorEl = document.getElementById('checkout-form-error');
+
+    if (!contentEl || !form || !listEl) return;
+
+    const fields = {
+      name: {
+        input: document.getElementById('checkout-name'),
+        error: document.getElementById('checkout-name-error')
+      },
+      email: {
+        input: document.getElementById('checkout-email'),
+        error: document.getElementById('checkout-email-error')
+      },
+      phone: {
+        input: document.getElementById('checkout-phone'),
+        error: document.getElementById('checkout-phone-error')
+      },
+      address: {
+        input: document.getElementById('checkout-address'),
+        error: document.getElementById('checkout-address-error')
+      },
+      city: {
+        input: document.getElementById('checkout-city'),
+        error: document.getElementById('checkout-city-error')
+      },
+      postal: {
+        input: document.getElementById('checkout-postal'),
+        error: document.getElementById('checkout-postal-error')
+      },
+      cardNumber: {
+        input: document.getElementById('card-number'),
+        error: document.getElementById('card-number-error')
+      },
+      cardExpiry: {
+        input: document.getElementById('card-expiry'),
+        error: document.getElementById('card-expiry-error')
+      },
+      cardCvv: {
+        input: document.getElementById('card-cvv'),
+        error: document.getElementById('card-cvv-error')
+      }
+    };
+
+    const user = getSignedInUser();
+    if (user) {
+      if (user.name && !fields.name.input.value) fields.name.input.value = user.name;
+      if (user.email && !fields.email.input.value) fields.email.input.value = user.email;
+    }
+
+    function getSelectedPayment() {
+      const checked = form.querySelector('input[name="paymentMethod"]:checked');
+      return checked ? checked.value : 'cod';
+    }
+
+    function syncPaymentFields() {
+      const isCard = getSelectedPayment() === 'card';
+      cardFieldsEl.hidden = !isCard;
+      if (!isCard) {
+        setFieldError(fields.cardNumber.input, fields.cardNumber.error, '');
+        setFieldError(fields.cardExpiry.input, fields.cardExpiry.error, '');
+        setFieldError(fields.cardCvv.input, fields.cardCvv.error, '');
+      }
+    }
+
+    form.querySelectorAll('input[name="paymentMethod"]').forEach((radio) => {
+      radio.addEventListener('change', syncPaymentFields);
+    });
+
+    Object.values(fields).forEach(({ input, error }) => {
+      if (!input) return;
+      const clear = () => {
+        setFieldError(input, error, '');
+        if (formErrorEl) formErrorEl.textContent = '';
+      };
+      input.addEventListener('input', clear);
+      input.addEventListener('change', clear);
+    });
+
+    function renderSummary() {
+      const { items, removedNames } = resolveCartItems();
+      const totals = calculateTotals(items);
+
+      if (removedNames.length > 0) {
+        showNotice(
+          noticeEl,
+          `Removed out-of-stock item${removedNames.length > 1 ? 's' : ''} before checkout: ${removedNames.join(', ')}.`
+        );
+      }
+
+      if (items.length === 0) {
+        contentEl.hidden = true;
+        emptyEl.hidden = false;
+        listEl.replaceChildren();
+        return null;
+      }
+
+      emptyEl.hidden = true;
+      contentEl.hidden = false;
+
+      const fragment = document.createDocumentFragment();
+      items.forEach((item) => fragment.append(buildCheckoutItemRow(item)));
+      listEl.replaceChildren(fragment);
+
+      subtotalEl.textContent = formatPrice(totals.subtotal);
+      shippingEl.textContent = totals.shipping === 0 ? 'Free' : formatPrice(totals.shipping);
+      totalEl.textContent = formatPrice(totals.total);
+
+      return { items, totals };
+    }
+
+    function validateForm() {
+      let firstInvalid = null;
+
+      function fail(field, message) {
+        setFieldError(field.input, field.error, message);
+        if (!firstInvalid) firstInvalid = field.input;
+      }
+
+      const nameVal = fields.name.input.value.trim();
+      if (nameVal.length < 2) {
+        fail(fields.name, 'Enter your full name (at least 2 characters).');
+      }
+
+      const emailVal = fields.email.input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)) {
+        fail(fields.email, 'Enter a valid email address.');
+      }
+
+      const phoneDigits = fields.phone.input.value.replace(/\D/g, '');
+      if (phoneDigits.length < 10 || phoneDigits.length > 15) {
+        fail(fields.phone, 'Enter a valid phone number (10 to 15 digits).');
+      }
+
+      const addressVal = fields.address.input.value.trim();
+      if (addressVal.length < 5) {
+        fail(fields.address, 'Enter a complete street address.');
+      }
+
+      const cityVal = fields.city.input.value.trim();
+      if (!cityVal) {
+        fail(fields.city, 'Select your governorate or city.');
+      }
+
+      const postalVal = fields.postal.input.value.trim();
+      if (postalVal && !/^\d{5}$/.test(postalVal)) {
+        fail(fields.postal, 'Postal code should be 5 digits.');
+      }
+
+      if (getSelectedPayment() === 'card') {
+        const cardDigits = fields.cardNumber.input.value.replace(/\D/g, '');
+        if (cardDigits.length !== 16) {
+          fail(fields.cardNumber, 'Enter a 16-digit card number.');
+        }
+
+        if (!isValidExpiry(fields.cardExpiry.input.value)) {
+          fail(fields.cardExpiry, 'Enter a valid future expiry (MM/YY).');
+        }
+
+        const cvvDigits = fields.cardCvv.input.value.trim();
+        if (!/^\d{3,4}$/.test(cvvDigits)) {
+          fail(fields.cardCvv, 'Enter a 3 or 4 digit security code.');
+        }
+      }
+
+      return firstInvalid;
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (formErrorEl) formErrorEl.textContent = '';
+
+      const snapshot = renderSummary();
+      if (!snapshot) return;
+
+      const firstInvalid = validateForm();
+      if (firstInvalid) {
+        if (formErrorEl) {
+          formErrorEl.textContent = 'Please review the highlighted fields before placing your order.';
+        }
+        firstInvalid.focus();
+        return;
+      }
+
+      const payment = getSelectedPayment();
+      const cardDigits = fields.cardNumber.input.value.replace(/\D/g, '');
+      const paymentLabel = payment === 'card'
+        ? `Card ending in ${cardDigits.slice(-4)}`
+        : 'Cash on Delivery';
+
+      const order = {
+        ref: generateOrderRef(),
+        createdAt: new Date().toISOString(),
+        customer: {
+          name: fields.name.input.value.trim(),
+          email: fields.email.input.value.trim(),
+          phone: fields.phone.input.value.trim()
+        },
+        shipping: {
+          address: fields.address.input.value.trim(),
+          city: fields.city.input.value.trim(),
+          postalCode: fields.postal.input.value.trim(),
+          notes: document.getElementById('checkout-notes').value.trim()
+        },
+        paymentMethod: paymentLabel,
+        items: snapshot.items.map(({ product, qty }) => ({
+          id: product.id,
+          name: product.name,
+          size: product.size,
+          price: product.price,
+          qty
+        })),
+        totals: snapshot.totals
+      };
+
+      saveOrder(order);
+      clearCart();
+
+      document.getElementById('confirmation-message').textContent =
+        `Thanks, ${order.customer.name}. We recorded your order details and will send updates to ${order.customer.email}.`;
+      document.getElementById('confirmation-ref').textContent = order.ref;
+      document.getElementById('confirmation-address').textContent =
+        `${order.shipping.address}, ${order.shipping.city}${order.shipping.postalCode ? ` ${order.shipping.postalCode}` : ''}`;
+      document.getElementById('confirmation-payment').textContent = order.paymentMethod;
+      document.getElementById('confirmation-total').textContent = formatPrice(order.totals.total);
+
+      const confirmList = document.getElementById('confirmation-items');
+      const confirmFrag = document.createDocumentFragment();
+      snapshot.items.forEach((item) => confirmFrag.append(buildCheckoutItemRow(item)));
+      confirmList.replaceChildren(confirmFrag);
+
+      showNotice(noticeEl, '');
+      if (backLink) backLink.hidden = true;
+      contentEl.hidden = true;
+      emptyEl.hidden = true;
+      confirmationEl.hidden = false;
+      confirmationEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    syncPaymentFields();
+    renderSummary();
+  }
+
   initCartPage();
+  initCheckoutPage();
 })();
