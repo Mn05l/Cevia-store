@@ -575,3 +575,90 @@
   flex-wrap: wrap;
   gap: var(--spacing-md);
 }
+
+/* Focus states with strong contrast in both themes */
+.cart-page .form-input:focus,
+.cart-page .form-input:focus-visible {
+  border-color: var(--color-border);
+  outline: 2px solid var(--color-border);
+  outline-offset: 2px;
+}
+
+.cart-page .btn:focus-visible,
+.qty-btn:focus-visible,
+.cart-remove-btn:focus-visible,
+.cart-back:focus-visible,
+.cart-item-name:focus-visible,
+.summary-edit:focus-visible {
+  outline: 2px solid var(--color-border);
+  outline-offset: 2px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .cart-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-xl);
+  }
+
+  .cart-summary {
+    position: static;
+  }
+
+  .checkout-summary {
+    order: -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .cart-page {
+    margin: var(--spacing-lg) auto var(--spacing-xl);
+  }
+
+  .cart-heading h1 {
+    font-size: var(--text-h2);
+  }
+
+  .cart-item {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: var(--spacing-md);
+    align-items: start;
+  }
+
+  .cart-item-thumb {
+    width: 4.5rem;
+  }
+
+  .cart-item-controls {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: var(--spacing-sm);
+    border-top: 1px solid var(--color-surface-dot);
+  }
+
+  .cart-list-footer {
+    flex-wrap: wrap;
+  }
+
+  .checkout-row,
+  .payment-options,
+  .confirmation-meta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .checkout-confirmation {
+    padding: var(--spacing-lg);
+  }
+
+  .confirmation-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .payment-option {
+    transition: none;
+  }
+}
