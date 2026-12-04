@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product details | CEVIA Perfume Store</title>
+    <link rel="icon" type="image/png" href="assets/images/logo/favicon.png?v=2">
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/product.css">
+</head>
+<body>
+    <header class="site-header product-header">
+        <a href="index.html" class="logo">
+            <img src="assets/images/logo/cevia-logo.png" alt="CEVIA home">
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about.html">About</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </nav>
+        <div class="header-actions">
+            <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle theme"></button>
+            <a href="cart.html" class="cart-link">Cart <span data-cart-count>0</span></a>
+            <a href="shop.html" class="header-btn">Shop Now</a>
+        </div>
+    </header>
+
+    <main class="product-page">
+        <a class="product-back" href="shop.html"><span aria-hidden="true">←</span> Back to shop</a>
+
+        <article class="product-detail" id="product-detail" aria-labelledby="product-name" hidden>
+            <header class="product-heading">
+                <p class="product-family" id="product-family"></p>
+                <h1 id="product-name"></h1>
+                <div class="product-offer">
+                    <strong id="product-price"></strong>
+                    <span id="product-stock"></span>
+                </div>
+            </header>
+
+            <div class="product-media" id="product-media"></div>
+
+            <div class="product-info">
+                <p class="product-description" id="product-description"></p>
+                <dl class="product-specs">
+                    <div>
+                        <dt>Size</dt>
+                        <dd id="product-size"></dd>
+                    </div>
+                    <div>
+                        <dt>Gender</dt>
+                        <dd id="product-gender"></dd>
+                    </div>
+                </dl>
+                <button class="btn" type="button" id="add-to-cart" disabled>Add to cart</button>
+                <p class="product-feedback" id="cart-feedback" role="status"></p>
+            </div>
+        </article>
+
+        <section class="product-missing" id="product-missing" hidden>
+            <h1>Product not found</h1>
+            <p>Visit the shop to choose a fragrance.</p>
+        </section>
+        <noscript><p>Enable JavaScript to see the product details.</p></noscript>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2>CEVIA</h2>
+                <p>Discover the fragrance that defines you.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About Us</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms &amp; Conditions</a>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p>Email: info@cevia.com</p>
+                <p>Egypt</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 CEVIA. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/product.js"></script>
+</body>
+</html>
