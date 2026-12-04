@@ -215,8 +215,9 @@
         updateCartQty(productId, Math.min(currentEntry.qty + 1, MAX_ITEM_QTY));
         render('');
       } else if (action === 'decrease') {
+        const product = currentEntry.qty === 1 ? getProductById(productId) : null;
         updateCartQty(productId, currentEntry.qty - 1);
-        render('');
+        render(product ? `Removed ${product.name} from your cart.` : '');
       } else if (action === 'remove') {
         const product = getProductById(productId);
         removeFromCart(productId);
@@ -290,12 +291,16 @@
   }
 
   function getSignedInUser() {
-    try {
-      const user = JSON.parse(localStorage.getItem(SESSION_KEY));
-      return user && typeof user === 'object' ? user : null;
-    } catch (error) {
-      return null;
+    const stores = [localStorage, sessionStorage];
+    for (const store of stores) {
+      try {
+        const raw = store.getItem(SESSION_KEY);
+        if (!raw) continue;
+        const user = JSON.parse(raw);
+        if (user && typeof user === 'object') return user;
+      } catch (error) {}
     }
+    return null;
   }
 
   function isValidExpiry(value) {
@@ -554,6 +559,8 @@
       confirmList.replaceChildren(confirmFrag);
 
       showNotice(noticeEl, '');
+      const checkoutHeading = document.getElementById('checkout-heading');
+      if (checkoutHeading) checkoutHeading.hidden = true;
       if (backLink) backLink.hidden = true;
       contentEl.hidden = true;
       emptyEl.hidden = true;
