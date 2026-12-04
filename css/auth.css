@@ -149,8 +149,7 @@
   border-top: 2px solid var(--color-accent);
 }
 
-.auth-inner h1,
-.auth-session-title {
+.auth-inner h1 {
   font-size: var(--text-hero);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-tight);
@@ -338,8 +337,7 @@
 }
 
 @media (max-width: 540px) {
-  .auth-inner h1,
-  .auth-session-title {
+  .auth-inner h1 {
     font-size: var(--text-h2);
   }
 

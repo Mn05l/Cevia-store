@@ -39,17 +39,18 @@
             </div>
         </aside>
 
-        <section class="auth-panel" aria-labelledby="register-heading">
+        <section class="auth-panel" aria-labelledby="auth-heading">
             <div class="auth-inner">
                 <div class="auth-tabs" id="auth-tabs" role="navigation" aria-label="Account pages">
                     <a href="login.html" class="auth-tab">Sign In</a>
                     <a href="register.html" class="auth-tab is-active" aria-current="page">Create Account</a>
                 </div>
 
+                <p class="auth-eyebrow" id="auth-eyebrow">New Member</p>
+                <h1 id="auth-heading">Create Your Account</h1>
+                <p class="auth-subtitle" id="auth-subtitle">Save your contact details for faster checkout across the store.</p>
+
                 <div class="auth-session" id="auth-session" hidden>
-                    <p class="auth-eyebrow">Signed In</p>
-                    <h2 class="auth-session-title" id="session-heading">Welcome back</h2>
-                    <p class="auth-subtitle" id="session-email"></p>
                     <div class="auth-session-actions">
                         <a href="shop.html" class="btn">Explore Collection</a>
                         <a href="cart.html" class="btn btn-outline">View Cart</a>
@@ -58,10 +59,6 @@
                 </div>
 
                 <div id="auth-form-wrap">
-                    <p class="auth-eyebrow">New Member</p>
-                    <h1 id="register-heading">Create Your Account</h1>
-                    <p class="auth-subtitle">Save your contact details for faster checkout across the store.</p>
-
                     <p class="auth-status" id="auth-status" role="alert" hidden></p>
 
                     <form class="auth-form" id="register-form" novalidate>

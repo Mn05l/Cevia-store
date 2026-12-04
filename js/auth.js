@@ -95,23 +95,36 @@
     });
   }
 
+  const eyebrowEl = document.getElementById('auth-eyebrow');
+  const headingEl = document.getElementById('auth-heading');
+  const subtitleEl = document.getElementById('auth-subtitle');
+  const defaultHeader = {
+    eyebrow: eyebrowEl ? eyebrowEl.textContent : '',
+    heading: headingEl ? headingEl.textContent : '',
+    subtitle: subtitleEl ? subtitleEl.textContent : ''
+  };
+
   function syncSessionView() {
     const sessionBox = document.getElementById('auth-session');
     const formWrap = document.getElementById('auth-form-wrap');
     const tabsEl = document.getElementById('auth-tabs');
-    const headingEl = document.getElementById('session-heading');
-    const emailEl = document.getElementById('session-email');
 
     if (!sessionBox || !formWrap) return;
 
     const current = getSession();
     if (current) {
-      headingEl.textContent = `Welcome, ${current.name}`;
-      emailEl.textContent = `Signed in as ${current.email}. Your details will pre-fill at checkout.`;
+      if (eyebrowEl) eyebrowEl.textContent = 'Signed In';
+      if (headingEl) headingEl.textContent = `Welcome, ${current.name}`;
+      if (subtitleEl) {
+        subtitleEl.textContent = `Signed in as ${current.email}. Your details will pre-fill at checkout.`;
+      }
       if (tabsEl) tabsEl.hidden = true;
       formWrap.hidden = true;
       sessionBox.hidden = false;
     } else {
+      if (eyebrowEl) eyebrowEl.textContent = defaultHeader.eyebrow;
+      if (headingEl) headingEl.textContent = defaultHeader.heading;
+      if (subtitleEl) subtitleEl.textContent = defaultHeader.subtitle;
       sessionBox.hidden = true;
       if (tabsEl) tabsEl.hidden = false;
       formWrap.hidden = false;
