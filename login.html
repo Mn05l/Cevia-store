@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | CEVIA Perfume Store</title>
+    <link rel="icon" type="image/png" href="assets/images/logo/favicon.png?v=2">
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <header class="site-header auth-header">
+        <a href="index.html" class="logo">
+            <img src="assets/images/logo/cevia-logo.png" alt="CEVIA home">
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about.html">About</a>
+            <a href="login.html" aria-current="page">Login</a>
+            <a href="register.html">Register</a>
+        </nav>
+        <div class="header-actions">
+            <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle theme"></button>
+            <a href="cart.html" class="cart-link">Cart <span data-cart-count>0</span></a>
+            <a href="shop.html" class="header-btn">Shop Now</a>
+        </div>
+    </header>
+
+    <main class="auth-shell">
+        <aside class="auth-visual auth-visual-login" aria-hidden="true">
+            <div class="auth-visual-copy">
+                <p class="auth-visual-eyebrow">CEVIA House</p>
+                <p class="auth-visual-quote">“A signature scent lingers long after the room goes quiet.”</p>
+            </div>
+        </aside>
+
+        <section class="auth-panel" aria-labelledby="login-heading">
+            <div class="auth-inner">
+                <div class="auth-tabs" role="navigation" aria-label="Account pages">
+                    <a href="login.html" class="auth-tab is-active" aria-current="page">Sign In</a>
+                    <a href="register.html" class="auth-tab">Create Account</a>
+                </div>
+
+                <div class="auth-session" id="auth-session" hidden>
+                    <p class="auth-eyebrow">Signed In</p>
+                    <h1 id="session-heading">Welcome back</h1>
+                    <p class="auth-subtitle" id="session-email"></p>
+                    <div class="auth-session-actions">
+                        <a href="shop.html" class="btn">Explore Collection</a>
+                        <a href="cart.html" class="btn btn-outline">View Cart</a>
+                    </div>
+                    <button type="button" class="auth-signout-link" id="auth-signout-btn">Sign out of this account</button>
+                </div>
+
+                <div id="auth-form-wrap">
+                    <p class="auth-eyebrow">Member Access</p>
+                    <h1 id="login-heading">Welcome Back</h1>
+                    <p class="auth-subtitle">Sign in to pre-fill checkout details and keep track of your orders.</p>
+
+                    <p class="auth-status" id="auth-status" role="alert" hidden></p>
+
+                    <form class="auth-form" id="login-form" novalidate>
+                        <div class="form-group">
+                            <label class="form-label" for="login-email">Email address</label>
+                            <input
+                                class="form-input"
+                                type="email"
+                                id="login-email"
+                                name="email"
+                                autocomplete="email"
+                                placeholder="name@example.com"
+                                aria-describedby="login-email-error"
+                                required>
+                            <span class="form-error" id="login-email-error" aria-live="polite"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="login-password">Password</label>
+                            <div class="password-wrap">
+                                <input
+                                    class="form-input"
+                                    type="password"
+                                    id="login-password"
+                                    name="password"
+                                    autocomplete="current-password"
+                                    placeholder="Enter your password"
+                                    aria-describedby="login-password-error"
+                                    required>
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    data-toggle-password="login-password"
+                                    aria-label="Show password">Show</button>
+                            </div>
+                            <span class="form-error" id="login-password-error" aria-live="polite"></span>
+                        </div>
+
+                        <label class="auth-check">
+                            <input type="checkbox" id="login-remember" name="remember" checked>
+                            <span>Keep me signed in on this browser</span>
+                        </label>
+
+                        <button type="submit" class="btn auth-submit">Sign In</button>
+                    </form>
+
+                    <p class="auth-switch">
+                        New to CEVIA? <a href="register.html">Create an account</a>
+                    </p>
+                    <p class="auth-note">Demo storefront: account credentials are saved locally in your browser.</p>
+                </div>
+
+                <noscript>
+                    <p class="auth-status">Enable JavaScript to sign in to your CEVIA account.</p>
+                </noscript>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2>CEVIA</h2>
+                <p>Discover the fragrance that defines you.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About Us</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms &amp; Conditions</a>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p>Email: info@cevia.com</p>
+                <p>Egypt</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 CEVIA. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
