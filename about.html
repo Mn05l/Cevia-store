@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | CEVIA Perfume Store</title>
+    <link rel="icon" type="image/png" href="assets/images/logo/favicon.png?v=2">
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/info.css">
+</head>
+<body>
+    <header class="site-header info-header">
+        <a href="index.html" class="logo">
+            <img src="assets/images/logo/cevia-logo.png" alt="CEVIA home">
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about.html" aria-current="page">About</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </nav>
+        <div class="header-actions">
+            <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle theme"></button>
+            <a href="cart.html" class="cart-link">Cart <span data-cart-count>0</span></a>
+            <a href="shop.html" class="header-btn">Shop Now</a>
+        </div>
+    </header>
+
+    <main class="info-page">
+        <section class="about-intro" aria-labelledby="about-heading">
+            <div class="about-copy">
+                <p class="info-eyebrow">About CEVIA</p>
+                <h1 id="about-heading">Curated Fragrances Built Around Quiet Presence</h1>
+                <p class="about-lead">
+                    CEVIA was founded in Egypt with a straightforward idea: choosing a fragrance should feel
+                    unhurried, honest, and personal rather than overwhelming.
+                </p>
+                <p>
+                    Instead of crowding shelves with hundreds of interchangeable bottles, we curate a focused
+                    wardrobe of men's, women's, and unisex scents across six distinct fragrance families —
+                    floral, woody, oriental, fresh, citrus, and musky. Every bottle in our catalog is chosen
+                    for longevity, balance, and character from opening note to dry-down.
+                </p>
+                <a href="shop.html" class="btn">Explore the Collection</a>
+            </div>
+
+            <figure class="about-media">
+                <img src="assets/images/faq-perfume.jpg" alt="CEVIA fragrance bottle on warm stone">
+                <figcaption>“A well-chosen fragrance does not announce itself; it stays in memory.”</figcaption>
+            </figure>
+        </section>
+
+        <section class="about-stats" aria-label="CEVIA at a glance">
+            <div class="stat-item">
+                <strong>35</strong>
+                <span>Years of fragrance curation heritage</span>
+            </div>
+            <div class="stat-item">
+                <strong>18</strong>
+                <span>Signature bottles in our current edit</span>
+            </div>
+            <div class="stat-item">
+                <strong>6</strong>
+                <span>Olfactory families from citrus to oriental</span>
+            </div>
+        </section>
+
+        <section class="about-pillars" aria-labelledby="pillars-heading">
+            <header class="section-intro">
+                <p class="info-eyebrow">Our Approach</p>
+                <h2 id="pillars-heading">How We Curate Every Bottle</h2>
+            </header>
+
+            <div class="pillars-grid">
+                <article class="pillar">
+                    <span class="pillar-num">01</span>
+                    <h3>Verified Authenticity</h3>
+                    <p>
+                        Every fragrance is sourced in sealed, original packaging and stored in climate-controlled
+                        conditions to protect delicate citrus, floral, and resinous top notes.
+                    </p>
+                </article>
+
+                <article class="pillar">
+                    <span class="pillar-num">02</span>
+                    <h3>Clear Scent Notes</h3>
+                    <p>
+                        We organize our shop by gender and fragrance family with straightforward descriptions
+                        so you can compare crisp everyday scents against deeper evening compositions easily.
+                    </p>
+                </article>
+
+                <article class="pillar">
+                    <span class="pillar-num">03</span>
+                    <h3>Reliable Delivery Across Egypt</h3>
+                    <p>
+                        Orders are packed in protective sleeves and shipped across Egyptian governorates, with
+                        complimentary delivery on orders above 10,000 EGP and Cash on Delivery available.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section class="about-collections" aria-labelledby="collections-heading">
+            <header class="section-intro">
+                <p class="info-eyebrow">The Wardrobe</p>
+                <h2 id="collections-heading">Three Moods, One House</h2>
+            </header>
+
+            <div class="editorial-triptych">
+                <a href="shop.html" class="triptych-card">
+                    <img src="assets/images/luxury.jpg" alt="Luxury evening fragrance bottle">
+                    <div class="triptych-caption">
+                        <h3>Evening &amp; Oriental</h3>
+                        <span>Warm saffron, vanilla, amber, and oud</span>
+                    </div>
+                </a>
+
+                <a href="shop.html" class="triptych-card">
+                    <img src="assets/images/signature.jpg" alt="Signature floral and woody fragrance bottle">
+                    <div class="triptych-caption">
+                        <h3>Signature Woods &amp; Florals</h3>
+                        <span>Turkish rose, cedarwood, and sandalwood</span>
+                    </div>
+                </a>
+
+                <a href="shop.html" class="triptych-card">
+                    <img src="assets/images/everyday.jpg" alt="Everyday fresh and citrus fragrance bottle">
+                    <div class="triptych-caption">
+                        <h3>Everyday Fresh &amp; Citrus</h3>
+                        <span>Bergamot, sea salt, and crisp white musk</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section class="about-cta" aria-labelledby="cta-heading">
+            <div>
+                <p class="info-eyebrow">Visit or Write to Us</p>
+                <h2 id="cta-heading">Need help picking a scent?</h2>
+                <p>
+                    Reach our team anytime at <a href="mailto:info@cevia.com">info@cevia.com</a> or browse
+                    our catalog directly by fragrance family.
+                </p>
+            </div>
+            <div class="about-cta-actions">
+                <a href="shop.html" class="btn">Shop Fragrances</a>
+                <a href="register.html" class="btn btn-outline">Create Account</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2>CEVIA</h2>
+                <p>Discover the fragrance that defines you.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About Us</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms &amp; Conditions</a>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p>Email: info@cevia.com</p>
+                <p>Egypt</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 CEVIA. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/storage.js"></script>
+</body>
+</html>
