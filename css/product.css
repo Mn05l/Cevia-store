@@ -2,6 +2,7 @@
 .product-header {
   position: static;
   background: var(--color-bg-footer-bar);
+  border-bottom: 1px solid var(--color-border-header);
 }
 
 .product-header::after {
@@ -10,7 +11,6 @@
 
 .product-header .main-nav {
   flex-wrap: wrap;
-  gap: var(--spacing-sm) clamp(var(--spacing-sm), 3vw, var(--spacing-xl));
 }
 
 .product-header .theme-toggle::before {
@@ -62,7 +62,7 @@
   align-items: center;
   gap: var(--spacing-sm);
   margin: 0 0 var(--spacing-sm);
-  font: var(--font-weight-semibold) var(--text-meta) var(--font-accent);
+  font: var(--font-weight-bold) var(--text-meta) var(--font-accent);
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
 }

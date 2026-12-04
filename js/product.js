@@ -22,8 +22,8 @@ function renderProductDetails() {
   photo.src = product.image;
   document.getElementById('product-media').append(photo);
 
+  const button = document.getElementById('add-to-cart');
   if (product.inStock) {
-    const button = document.getElementById('add-to-cart');
     const feedback = document.getElementById('cart-feedback');
     button.disabled = false;
     button.addEventListener('click', () => {
@@ -34,6 +34,8 @@ function renderProductDetails() {
         ? `Added ${product.name} to your cart (${count} total).`
         : 'Your cart could not be saved. Please try again.';
     });
+  } else {
+    button.textContent = 'Out of stock';
   }
 
   document.getElementById('product-detail').hidden = false;
