@@ -98,6 +98,7 @@
   function syncSessionView() {
     const sessionBox = document.getElementById('auth-session');
     const formWrap = document.getElementById('auth-form-wrap');
+    const tabsEl = document.getElementById('auth-tabs');
     const headingEl = document.getElementById('session-heading');
     const emailEl = document.getElementById('session-email');
 
@@ -107,10 +108,12 @@
     if (current) {
       headingEl.textContent = `Welcome, ${current.name}`;
       emailEl.textContent = `Signed in as ${current.email}. Your details will pre-fill at checkout.`;
+      if (tabsEl) tabsEl.hidden = true;
       formWrap.hidden = true;
       sessionBox.hidden = false;
     } else {
       sessionBox.hidden = true;
+      if (tabsEl) tabsEl.hidden = false;
       formWrap.hidden = false;
     }
   }

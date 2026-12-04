@@ -149,7 +149,8 @@
   border-top: 2px solid var(--color-accent);
 }
 
-.auth-inner h1 {
+.auth-inner h1,
+.auth-session-title {
   font-size: var(--text-hero);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-tight);
@@ -177,6 +178,7 @@
 }
 
 .auth-status[hidden],
+.auth-tabs[hidden],
 .auth-session[hidden],
 #auth-form-wrap[hidden] {
   display: none;
@@ -336,7 +338,8 @@
 }
 
 @media (max-width: 540px) {
-  .auth-inner h1 {
+  .auth-inner h1,
+  .auth-session-title {
     font-size: var(--text-h2);
   }
 
