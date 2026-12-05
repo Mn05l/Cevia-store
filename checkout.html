@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | CEVIA Perfume Store</title>
+    <link rel="icon" type="image/png" href="assets/images/logo/favicon.png?v=2">
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+    <header class="site-header cart-header">
+        <a href="index.html" class="logo">
+            <img src="assets/images/logo/cevia-logo.png" alt="CEVIA home">
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about.html">About</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </nav>
+        <div class="header-actions">
+            <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle theme"></button>
+            <a href="cart.html" class="cart-link">Cart <span data-cart-count>0</span></a>
+            <a href="shop.html" class="header-btn">Shop Now</a>
+        </div>
+    </header>
+
+    <main class="cart-page checkout-page">
+        <a href="cart.html" class="cart-back checkout-back" id="checkout-back-link">
+            <span aria-hidden="true">←</span> Back to cart
+        </a>
+
+        <header class="cart-heading" id="checkout-heading">
+            <p class="cart-eyebrow">Checkout</p>
+            <h1>Complete Your Order</h1>
+            <p class="cart-subtitle">Enter your delivery details below. Orders over 10,000 EGP ship free.</p>
+        </header>
+
+        <p class="cart-notice" id="checkout-notice" role="status" hidden></p>
+
+        <section class="cart-empty" id="checkout-empty" hidden>
+            <h2>Nothing to check out yet</h2>
+            <p>Your cart is currently empty. Add at least one fragrance before proceeding to checkout.</p>
+            <a href="shop.html" class="btn">Explore Shop</a>
+        </section>
+
+        <section class="cart-layout checkout-layout" id="checkout-content" aria-label="Checkout details and summary" hidden>
+            <form class="checkout-form" id="checkout-form" novalidate>
+                <fieldset class="checkout-section">
+                    <legend><span class="section-num">01</span> Contact Information</legend>
+
+                    <div class="form-group">
+                        <label class="form-label" for="checkout-name">Full name</label>
+                        <input
+                            class="form-input"
+                            type="text"
+                            id="checkout-name"
+                            name="fullName"
+                            autocomplete="name"
+                            placeholder="e.g. Nour Hassan"
+                            aria-describedby="checkout-name-error"
+                            required>
+                        <span class="form-error" id="checkout-name-error" aria-live="polite"></span>
+                    </div>
+
+                    <div class="checkout-row">
+                        <div class="form-group">
+                            <label class="form-label" for="checkout-email">Email address</label>
+                            <input
+                                class="form-input"
+                                type="email"
+                                id="checkout-email"
+                                name="email"
+                                autocomplete="email"
+                                placeholder="name@example.com"
+                                aria-describedby="checkout-email-error"
+                                required>
+                            <span class="form-error" id="checkout-email-error" aria-live="polite"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="checkout-phone">Phone number</label>
+                            <input
+                                class="form-input"
+                                type="tel"
+                                id="checkout-phone"
+                                name="phone"
+                                autocomplete="tel"
+                                placeholder="+20 10 0000 0000"
+                                aria-describedby="checkout-phone-error"
+                                required>
+                            <span class="form-error" id="checkout-phone-error" aria-live="polite"></span>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="checkout-section">
+                    <legend><span class="section-num">02</span> Shipping Address</legend>
+
+                    <div class="form-group">
+                        <label class="form-label" for="checkout-address">Street address</label>
+                        <input
+                            class="form-input"
+                            type="text"
+                            id="checkout-address"
+                            name="address"
+                            autocomplete="street-address"
+                            placeholder="Building, street, apartment or floor"
+                            aria-describedby="checkout-address-error"
+                            required>
+                        <span class="form-error" id="checkout-address-error" aria-live="polite"></span>
+                    </div>
+
+                    <div class="checkout-row">
+                        <div class="form-group">
+                            <label class="form-label" for="checkout-city">Governorate / City</label>
+                            <select
+                                class="form-input cart-select"
+                                id="checkout-city"
+                                name="city"
+                                aria-describedby="checkout-city-error"
+                                required>
+                                <option value="">Select city</option>
+                                <option value="Alexandria">Alexandria</option>
+                                <option value="Cairo">Cairo</option>
+                                <option value="Giza">Giza</option>
+                                <option value="Dakahlia">Dakahlia</option>
+                                <option value="Gharbia">Gharbia</option>
+                                <option value="Port Said">Port Said</option>
+                                <option value="Red Sea">Red Sea</option>
+                                <option value="Sharqia">Sharqia</option>
+                                <option value="Suez">Suez</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <span class="form-error" id="checkout-city-error" aria-live="polite"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="checkout-postal">Postal code (optional)</label>
+                            <input
+                                class="form-input"
+                                type="text"
+                                id="checkout-postal"
+                                name="postalCode"
+                                autocomplete="postal-code"
+                                inputmode="numeric"
+                                placeholder="e.g. 21500"
+                                aria-describedby="checkout-postal-error">
+                            <span class="form-error" id="checkout-postal-error" aria-live="polite"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="checkout-notes">Delivery notes (optional)</label>
+                        <textarea
+                            class="form-input"
+                            id="checkout-notes"
+                            name="notes"
+                            placeholder="Preferred delivery window or gate instructions"></textarea>
+                    </div>
+                </fieldset>
+
+                <fieldset class="checkout-section">
+                    <legend><span class="section-num">03</span> Payment Method</legend>
+
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod" value="cod" checked>
+                            <span>
+                                <strong>Cash on Delivery</strong>
+                                <small>Pay in cash when your order arrives.</small>
+                            </span>
+                        </label>
+
+                        <label class="payment-option">
+                            <input type="radio" name="paymentMethod" value="card">
+                            <span>
+                                <strong>Credit / Debit Card</strong>
+                                <small>Visa or Mastercard (demo checkout only).</small>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="card-fields" id="card-fields" hidden>
+                        <div class="form-group">
+                            <label class="form-label" for="card-number">Card number</label>
+                            <input
+                                class="form-input"
+                                type="text"
+                                id="card-number"
+                                name="cardNumber"
+                                inputmode="numeric"
+                                autocomplete="cc-number"
+                                placeholder="0000 0000 0000 0000"
+                                aria-describedby="card-number-error">
+                            <span class="form-error" id="card-number-error" aria-live="polite"></span>
+                        </div>
+
+                        <div class="checkout-row">
+                            <div class="form-group">
+                                <label class="form-label" for="card-expiry">Expiry (MM/YY)</label>
+                                <input
+                                    class="form-input"
+                                    type="text"
+                                    id="card-expiry"
+                                    name="cardExpiry"
+                                    inputmode="numeric"
+                                    autocomplete="cc-exp"
+                                    placeholder="08/28"
+                                    aria-describedby="card-expiry-error">
+                                <span class="form-error" id="card-expiry-error" aria-live="polite"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="card-cvv">Security code</label>
+                                <input
+                                    class="form-input"
+                                    type="text"
+                                    id="card-cvv"
+                                    name="cardCvv"
+                                    inputmode="numeric"
+                                    autocomplete="cc-csc"
+                                    placeholder="123"
+                                    aria-describedby="card-cvv-error">
+                                <span class="form-error" id="card-cvv-error" aria-live="polite"></span>
+                            </div>
+                        </div>
+                        <p class="card-demo-note">Frontend preview only — card details are validated locally and never sent or stored.</p>
+                    </div>
+                </fieldset>
+
+                <p class="form-error checkout-form-error" id="checkout-form-error" role="alert"></p>
+                <button type="submit" class="btn checkout-submit-btn">Place Order</button>
+            </form>
+
+            <aside class="cart-summary checkout-summary" aria-labelledby="checkout-summary-title">
+                <div class="summary-header">
+                    <h2 id="checkout-summary-title">Order Summary</h2>
+                    <a href="cart.html" class="summary-edit">Edit cart</a>
+                </div>
+
+                <ul class="checkout-items" id="checkout-items"></ul>
+
+                <dl class="summary-rows">
+                    <div class="summary-row">
+                        <dt>Subtotal</dt>
+                        <dd id="checkout-subtotal"></dd>
+                    </div>
+                    <div class="summary-row">
+                        <dt>Shipping</dt>
+                        <dd id="checkout-shipping"></dd>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <dt>Total</dt>
+                        <dd id="checkout-total"></dd>
+                    </div>
+                </dl>
+            </aside>
+        </section>
+
+        <section class="checkout-confirmation" id="checkout-confirmation" aria-labelledby="confirmation-title" hidden>
+            <p class="cart-eyebrow">Order Confirmed</p>
+            <h2 id="confirmation-title">Thank you for your order</h2>
+            <p class="confirmation-lead" id="confirmation-message"></p>
+
+            <dl class="confirmation-meta">
+                <div>
+                    <dt>Order reference</dt>
+                    <dd id="confirmation-ref"></dd>
+                </div>
+                <div>
+                    <dt>Shipping to</dt>
+                    <dd id="confirmation-address"></dd>
+                </div>
+                <div>
+                    <dt>Payment</dt>
+                    <dd id="confirmation-payment"></dd>
+                </div>
+                <div>
+                    <dt>Total</dt>
+                    <dd id="confirmation-total"></dd>
+                </div>
+            </dl>
+
+            <ul class="checkout-items confirmation-items" id="confirmation-items"></ul>
+
+            <div class="confirmation-actions">
+                <a href="shop.html" class="btn">Continue Shopping</a>
+                <a href="index.html" class="btn btn-outline">Back to Home</a>
+            </div>
+        </section>
+
+        <noscript>
+            <p class="cart-notice">Enable JavaScript to review your order and complete checkout.</p>
+        </noscript>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2>CEVIA</h2>
+                <p>Discover the fragrance that defines you.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About Us</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms &amp; Conditions</a>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p>Email: info@cevia.com</p>
+                <p>Egypt</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 CEVIA. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

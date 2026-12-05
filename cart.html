@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | CEVIA Perfume Store</title>
+    <link rel="icon" type="image/png" href="assets/images/logo/favicon.png?v=2">
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+    <header class="site-header cart-header">
+        <a href="index.html" class="logo">
+            <img src="assets/images/logo/cevia-logo.png" alt="CEVIA home">
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about.html">About</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </nav>
+        <div class="header-actions">
+            <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle theme"></button>
+            <a href="cart.html" class="cart-link" aria-current="page">Cart <span data-cart-count>0</span></a>
+            <a href="shop.html" class="header-btn">Shop Now</a>
+        </div>
+    </header>
+
+    <main class="cart-page">
+        <header class="cart-heading">
+            <p class="cart-eyebrow">Your Bag</p>
+            <h1>Shopping Cart</h1>
+            <p class="cart-subtitle" id="cart-subtitle"></p>
+        </header>
+
+        <p class="cart-notice" id="cart-notice" role="status" hidden></p>
+
+        <section class="cart-empty" id="cart-empty" hidden>
+            <h2>Your cart is empty</h2>
+            <p>Explore our collection of men's, women's, and unisex fragrances to find your scent.</p>
+            <a href="shop.html" class="btn">Browse Fragrances</a>
+        </section>
+
+        <section class="cart-layout" id="cart-content" aria-label="Cart items and order summary" hidden>
+            <div class="cart-items-col">
+                <ul class="cart-list" id="cart-items"></ul>
+                <div class="cart-list-footer">
+                    <a href="shop.html" class="cart-back"><span aria-hidden="true">←</span> Continue shopping</a>
+                    <button type="button" class="btn btn-outline cart-clear-btn" id="clear-cart-btn">Clear cart</button>
+                </div>
+            </div>
+
+            <aside class="cart-summary" aria-labelledby="cart-summary-title">
+                <h2 id="cart-summary-title">Order Summary</h2>
+                <dl class="summary-rows">
+                    <div class="summary-row">
+                        <dt>Subtotal</dt>
+                        <dd id="summary-subtotal"></dd>
+                    </div>
+                    <div class="summary-row">
+                        <dt>Shipping</dt>
+                        <dd id="summary-shipping"></dd>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <dt>Total</dt>
+                        <dd id="summary-total"></dd>
+                    </div>
+                </dl>
+                <p class="summary-note" id="summary-shipping-note"></p>
+                <a href="checkout.html" class="btn cart-checkout-btn">Proceed to Checkout</a>
+            </aside>
+        </section>
+
+        <noscript>
+            <p class="cart-notice">Enable JavaScript to view and update your shopping cart.</p>
+        </noscript>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2>CEVIA</h2>
+                <p>Discover the fragrance that defines you.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About Us</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms &amp; Conditions</a>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p>Email: info@cevia.com</p>
+                <p>Egypt</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 CEVIA. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>
