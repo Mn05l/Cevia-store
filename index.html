@@ -23,7 +23,7 @@
         </a>
 
         <nav class="main-nav">
-            <a href="index.html">Home</a>
+            <a href="index.html" aria-current="page">Home</a>
             <a href="shop.html">Shop</a>
             <a href="about.html">About</a>
             <a href="login.html">Login</a>
@@ -184,7 +184,7 @@
 
 
 <!-- Testimonials Section -->
-<section class="testimonials-section" id="testimonials">
+<section class="testimonials-section" id="testimonials" aria-roledescription="carousel" aria-label="Customer testimonials">
 
     <div class="section-heading">
         <p class="section-eyebrow">TESTIMONIALS</p>
@@ -192,7 +192,8 @@
         <p>Real experiences, unforgettable fragrances.</p>
     </div>
 
-    <div class="testimonials-grid">
+    <!-- Without JavaScript all reviews are simply listed. js/home.js turns them into a slider (2 per page, 1 on phones). -->
+    <div class="testimonials-grid" id="testimonials-grid">
 
         <div class="testimonial-card">
             <div class="testimonial-stars">★★★★★</div>
@@ -208,13 +209,39 @@
             <span>Happy Customer</span>
         </div>
 
+        <!-- Reviews 3 to 6 are sample text: replace them with real reviews before submission -->
+        <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p>"The packaging was beautiful and my order arrived quickly. The perfume smells even better than I expected."</p>
+            <h3>Layla K.</h3>
+            <span>Happy Customer</span>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p>"Great variety for every taste. I found the perfect fragrance for daily wear within minutes."</p>
+            <h3>Youssef H.</h3>
+            <span>Happy Customer</span>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p>"The scent stays with me all day and I keep getting compliments. I will be ordering again soon."</p>
+            <h3>Mariam S.</h3>
+            <span>Happy Customer</span>
+        </div>
+
+        <div class="testimonial-card">
+            <div class="testimonial-stars">★★★★★</div>
+            <p>"Easy to browse, smooth checkout, and a gift I was proud to give. Thank you, CEVIA!"</p>
+            <h3>Karim T.</h3>
+            <span>Happy Customer</span>
+        </div>
+
     </div>
 
-    <div class="testimonial-dots">
-        <span class="active"></span>
-        <span></span>
-        <span></span>
-    </div>
+    <!-- The dots are created by js/home.js, one per page of reviews -->
+    <div class="testimonial-dots" id="testimonial-dots" role="group" aria-label="Choose a review"></div>
 
 </section>
 <!-- End Testimonials -->
