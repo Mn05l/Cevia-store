@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | CEVIA Perfume Store</title>
+    <link rel="icon" type="image/png" href="assets/images/logo/favicon.png?v=2">
+    <script src="js/theme.js"></script>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/info.css">
+</head>
+<body>
+    <header class="site-header info-header">
+        <a href="index.html" class="logo">
+            <img src="assets/images/logo/cevia-logo.png" alt="CEVIA home">
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about.html">About</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </nav>
+        <div class="header-actions">
+            <button class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle theme"></button>
+            <a href="cart.html" class="cart-link">Cart <span data-cart-count>0</span></a>
+            <a href="shop.html" class="header-btn">Shop Now</a>
+        </div>
+    </header>
+
+    <main class="info-page legal-page">
+        <header class="legal-header">
+            <p class="info-eyebrow">Legal</p>
+            <h1>Privacy Policy</h1>
+            <p class="legal-meta">Last updated: December 2026 · How CEVIA handles your browsing, account, and order details.</p>
+        </header>
+
+        <div class="legal-layout">
+            <aside class="legal-toc" aria-label="Table of contents">
+                <p class="toc-label">Contents</p>
+                <ol>
+                    <li><a href="#privacy-collect">01 Information We Collect</a></li>
+                    <li><a href="#privacy-storage">02 Browser Storage</a></li>
+                    <li><a href="#privacy-use">03 How Details Are Used</a></li>
+                    <li><a href="#privacy-payment">04 Payment Information</a></li>
+                    <li><a href="#privacy-control">05 Managing Your Data</a></li>
+                    <li><a href="#privacy-contact">06 Contact</a></li>
+                </ol>
+            </aside>
+
+            <div class="legal-body">
+                <section id="privacy-collect" class="legal-section">
+                    <h2>01. Information We Collect</h2>
+                    <p>
+                        When you interact with CEVIA, we only work with the information you directly enter into
+                        our forms or preferences:
+                    </p>
+                    <ul>
+                        <li>Account registration details: full name and email address.</li>
+                        <li>Checkout details: recipient name, email, phone number, delivery address, city, postal code, and optional delivery notes.</li>
+                        <li>Storefront preferences: your selected light or dark display theme and shopping cart items.</li>
+                    </ul>
+                </section>
+
+                <section id="privacy-storage" class="legal-section">
+                    <h2>02. Browser Storage</h2>
+                    <p>
+                        To keep your session seamless across pages without a backend server in Phase 1, CEVIA
+                        stores lightweight data locally inside your browser using <code>localStorage</code> and
+                        <code>sessionStorage</code>:
+                    </p>
+                    <ul>
+                        <li>Theme preference so your light or dark setting persists across every page.</li>
+                        <li>Shopping cart contents so selected bottles and quantities remain saved while you browse.</li>
+                        <li>Account sign-in status and recent order summaries recorded during demo checkout.</li>
+                    </ul>
+                </section>
+
+                <section id="privacy-use" class="legal-section">
+                    <h2>03. How Details Are Used</h2>
+                    <p>
+                        Your information is used strictly to operate core shopping features: calculating cart
+                        totals, pre-filling checkout contact fields when signed in, validating delivery details,
+                        and displaying order confirmations. We do not sell or share personal details with third-party
+                        advertisers.
+                    </p>
+                </section>
+
+                <section id="privacy-payment" class="legal-section">
+                    <h2>04. Payment Information</h2>
+                    <p>
+                        When you choose the Credit / Debit Card option during checkout, card numbers, expiry
+                        dates, and security codes are validated in your browser only. Full card numbers and CVV
+                        values are never saved to browser storage or transmitted to an external server.
+                    </p>
+                </section>
+
+                <section id="privacy-control" class="legal-section">
+                    <h2>05. Managing Your Data</h2>
+                    <p>
+                        You remain in full control of everything stored on your device. You can sign out on the
+                        <a href="login.html">Login</a> page, clear your shopping bag on the
+                        <a href="cart.html">Cart</a> page, or clear site data at any time through your browser
+                        settings.
+                    </p>
+                </section>
+
+                <section id="privacy-contact" class="legal-section">
+                    <h2>06. Contact</h2>
+                    <p>
+                        If you have questions about this Privacy Policy, email us at
+                        <a href="mailto:info@cevia.com">info@cevia.com</a>. For order and return rules, see our
+                        <a href="terms.html">Terms &amp; Conditions</a>.
+                    </p>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2>CEVIA</h2>
+                <p>Discover the fragrance that defines you.</p>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About Us</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms &amp; Conditions</a>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p>Email: info@cevia.com</p>
+                <p>Egypt</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 CEVIA. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/storage.js"></script>
+</body>
+</html>
