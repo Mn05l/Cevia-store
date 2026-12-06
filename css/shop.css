@@ -9,6 +9,22 @@
    picture + the same shared gradient. The header text stays readable in both
    themes, and the band never has the same color as the page background.
    (Temporary until/unless the team adds a shared ".site-header--solid".) */
+/* The shared header draws a decorative line 133px from the top (designed for the
+   taller landing-page header). Here it floated far below the links, so this page
+   uses a border at the bottom of the header, like the other inner pages do. */
+.site-header::after {
+  content: none;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--color-border-header);
+}
+
+/* Current page in the header menu is gold, like on the other pages */
+.site-header .main-nav a[aria-current="page"] {
+  color: var(--color-accent);
+}
+
 .shop-hero {
   background-color: var(--color-bg-footer-bar); /* shown while the image loads */
   background-image:

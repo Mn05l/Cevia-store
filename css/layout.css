@@ -14,7 +14,7 @@
 .site-header::after {
     content: "";
     position: absolute;
-    top: 133px;
+    bottom: 0;
     left: 59px;
     width: calc(100% - 118px);
     border-bottom: 1px solid var(--color-border-header);
@@ -73,6 +73,35 @@
     font-size: var(--text-ui);
     font-weight: var(--font-weight-semibold);
     text-decoration: none;
+}
+
+/* Hover and keyboard focus (links, theme button, Shop Now) */
+.main-nav a,
+.cart-link,
+.theme-toggle,
+.header-btn {
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+.main-nav a:hover,
+.cart-link:hover,
+.theme-toggle:hover {
+    color: var(--color-accent);
+}
+.header-btn:hover {
+    background-color: var(--color-accent);
+}
+
+/* Current page: gold, the same on every page (Home, Shop, About, Login, Register, Cart) */
+.main-nav a[aria-current="page"],
+.cart-link[aria-current="page"] {
+    color: var(--color-accent);
+}
+.main-nav a:focus-visible,
+.cart-link:focus-visible,
+.theme-toggle:focus-visible,
+.header-btn:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
 }
 
 /* Responsive Header */

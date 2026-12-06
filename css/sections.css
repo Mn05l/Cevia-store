@@ -1,4 +1,3 @@
-
 .featured-section {
     padding: var(--section-padding);
     background: var(--color-bg-page);
@@ -404,19 +403,50 @@
 .testimonial-dots {
     display: flex;
     justify-content: center;
-    gap: var(--spacing-sm);
     margin-top: var(--spacing-xl);
 }
 
-.testimonial-dots span {
-    width: 9px;
-    height: 9px;
+/* Each dot is a real button (keyboard + screen reader). The visible circle is
+   9px; the padding makes the clickable area 25px. */
+.testimonial-dots button {
+    width: 25px;
+    height: 25px;
+    padding: 8px;
+    border: 0;
     border-radius: 50%;
-    background: var(--color-surface-dot);
+    background-color: var(--color-surface-dot);
+    background-clip: content-box;
+    cursor: pointer;
 }
 
-.testimonial-dots .active {
-    background: var(--color-accent);
+.testimonial-dots button[aria-current="true"] {
+    background-color: var(--color-accent);
+}
+
+.testimonial-dots button:focus-visible {
+    outline: 2px solid var(--color-border);
+    outline-offset: 2px;
+}
+
+/* Slider mode (class added by js/home.js): the grid keeps its normal layout
+   (2 columns, 1 on phones); the reviews of the other pages are hidden */
+.testimonials-section.is-slider .testimonial-card[hidden] {
+    display: none;
+}
+
+.testimonials-section.is-slider .testimonial-card {
+    animation: testimonial-in 0.5s ease;
+}
+
+@keyframes testimonial-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .testimonials-section.is-slider .testimonial-card {
+        animation: none;
+    }
 }
 
 @media (max-width: 768px) {
