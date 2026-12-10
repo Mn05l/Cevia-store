@@ -18,12 +18,12 @@ function saveCart(cart) {
 
 function addToCart(productId, qty = 1) {
   const cart = getCart();
-  const id = Number(productId);
+  const id = productId != null ? String(productId).trim() : '';
   const amount = Math.floor(Number(qty));
 
-  if (!Number.isFinite(id) || !Number.isFinite(amount) || amount <= 0) return cart;
+  if (!id || !Number.isFinite(amount) || amount <= 0) return cart;
 
-  const existingItem = cart.find(item => item.id === id);
+  const existingItem = cart.find(item => String(item.id) === id);
   if (existingItem) {
     existingItem.qty += amount;
   } else {
@@ -36,15 +36,15 @@ function addToCart(productId, qty = 1) {
 
 function updateCartQty(productId, qty) {
   let cart = getCart();
-  const id = Number(productId);
+  const id = productId != null ? String(productId).trim() : '';
   const newQty = Math.floor(Number(qty));
 
-  if (!Number.isFinite(id) || !Number.isFinite(newQty)) return cart;
+  if (!id || !Number.isFinite(newQty)) return cart;
 
   if (newQty <= 0) {
-    cart = cart.filter(item => item.id !== id);
+    cart = cart.filter(item => String(item.id) !== id);
   } else {
-    const item = cart.find(item => item.id === id);
+    const item = cart.find(item => String(item.id) === id);
     if (item) item.qty = newQty;
   }
 
@@ -53,8 +53,8 @@ function updateCartQty(productId, qty) {
 }
 
 function removeFromCart(productId) {
-  const id = Number(productId);
-  const cart = getCart().filter(item => item.id !== id);
+  const id = productId != null ? String(productId).trim() : '';
+  const cart = getCart().filter(item => String(item.id) !== id);
   saveCart(cart);
   return cart;
 }
