@@ -164,3 +164,7 @@ vite.config.ts.timestamp-*
 .DS_Store
 Thumbs.db
 desktop.ini
+
+node_modules/
+.env
+.DS_Store

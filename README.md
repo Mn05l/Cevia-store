@@ -1,5 +1,42 @@
 # Cevia — Online Perfume Store
 
+
+## Getting Started
+
+### Prerequisites
+- [Node.js](https://nodejs.org/) (v18 or higher)
+
+### Installation & Setup
+1. Navigate to the `backend` folder and install dependencies:
+   ```bash
+   cd backend
+   npm install
+   ```
+2. Create your local `.env` file from the example template:
+   - **Windows (PowerShell):**
+     ```powershell
+     copy .env.example .env
+     ```
+   - **Mac / Linux:**
+     ```bash
+     cp .env.example .env
+     ```
+3. Open `backend/.env` and paste the shared `MONGO_URI` connection string (do **not** commit `.env` to GitHub).
+
+### Running the Project
+- **Seed the database** *(optional — only needed once if the shared database is empty)*:
+  ```bash
+  npm run seed
+  ```
+- **Start the development server:**
+  ```bash
+  npm run dev
+  ```
+- Open `http://localhost:5000` in your browser to view the store, or `http://localhost:5000/api/health` to check the API status.
+
+
+
+
 Front-end (Phase 1) of **Cevia**, an online perfume store with men's, women's and unisex fragrances: shop with search and filters, product details, cart and checkout, login/register and information pages.
 
 Built with **HTML, CSS and JavaScript only** (no frameworks, no page builders) for the Web Programming course, Faculty of Computers and Data Science, Alexandria University, Fall 2026. Phase 2 will connect a backend and a database.
