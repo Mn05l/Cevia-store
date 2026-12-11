@@ -32,21 +32,25 @@ function isProductBody(body) {
   return body !== null && typeof body === 'object' && !Array.isArray(body);
 }
 
-app.get('/api/product', async (req, res, next) => {
+app.get('/api/products', async (req, res, next) => {
   try {
     const filter = {};
 
-    if (req.query.category !== undefined) {
-      if (typeof req.query.category !== 'string') {
-        return res.status(400).json({ error: 'Category must be a string' });
+    for (const field of ['category', 'gender']) {
+      if (req.query[field] === undefined) {
+        continue;
       }
 
-      const categories = Product.schema.path('category').enumValues;
-      if (!categories.includes(req.query.category)) {
-        return res.status(400).json({ error: `Category must be one of: ${categories.join(', ')}` });
+      if (typeof req.query[field] !== 'string') {
+        return res.status(400).json({ error: `${field} must be a string` });
       }
 
-      filter.category = req.query.category;
+      const allowedValues = Product.schema.path(field).enumValues;
+      if (!allowedValues.includes(req.query[field])) {
+        return res.status(400).json({ error: `${field} must be one of: ${allowedValues.join(', ')}` });
+      }
+
+      filter[field] = req.query[field];
     }
 
     const products = await Product.find(filter);
@@ -56,7 +60,7 @@ app.get('/api/product', async (req, res, next) => {
   }
 });
 
-app.get('/api/product/:id', async (req, res, next) => {
+app.get('/api/products/:id', async (req, res, next) => {
   try {
     if (!mongoose.isObjectIdOrHexString(req.params.id)) {
       return res.status(400).json({ error: 'Invalid product ID' });
@@ -73,7 +77,7 @@ app.get('/api/product/:id', async (req, res, next) => {
   }
 });
 
-app.post('/api/product', async (req, res, next) => {
+app.post('/api/products', async (req, res, next) => {
   try {
     if (!isProductBody(req.body)) {
       return res.status(400).json({ error: 'Product body must be a JSON object' });
@@ -91,7 +95,7 @@ app.post('/api/product', async (req, res, next) => {
   }
 });
 
-app.put('/api/product/:id', async (req, res, next) => {
+app.put('/api/products/:id', async (req, res, next) => {
   try {
     if (!mongoose.isObjectIdOrHexString(req.params.id)) {
       return res.status(400).json({ error: 'Invalid product ID' });
@@ -119,7 +123,7 @@ app.put('/api/product/:id', async (req, res, next) => {
   }
 });
 
-app.delete('/api/product/:id', async (req, res, next) => {
+app.delete('/api/products/:id', async (req, res, next) => {
   try {
     if (!mongoose.isObjectIdOrHexString(req.params.id)) {
       return res.status(400).json({ error: 'Invalid product ID' });
@@ -153,7 +157,7 @@ app.use((err, req, res, next) => {
     return res.status(400).json({ error: err.message });
   }
   if (err.code === 11000) {
-    return res.status(409).json({ error: 'A product with these values already exists' });
+    return res.status(409).json({ error: 'A record with these values already exists' });
   }
   console.error(err);
   res.status(500).json({ error: 'Server error' });
