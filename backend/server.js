@@ -2,6 +2,7 @@ require('dotenv').config();
 const path = require('path');
 const express = require('express');
 const cors = require('cors');
+const mongoose = require('mongoose');
 const connectDB = require('./db');
 
 // Models (members 2 and 3 use them in their routes)
@@ -23,6 +24,117 @@ app.get('/api/health', (req, res) => {
 });
 
 // ========== Products routes (member 2) ==========
+const productFields = Object.keys(Product.schema.paths).filter(
+  (field) => !['_id', '__v', 'createdAt', 'updatedAt'].includes(field)
+);
+
+function isProductBody(body) {
+  return body !== null && typeof body === 'object' && !Array.isArray(body);
+}
+
+app.get('/api/product', async (req, res, next) => {
+  try {
+    const filter = {};
+
+    if (req.query.category !== undefined) {
+      if (typeof req.query.category !== 'string') {
+        return res.status(400).json({ error: 'Category must be a string' });
+      }
+
+      const categories = Product.schema.path('category').enumValues;
+      if (!categories.includes(req.query.category)) {
+        return res.status(400).json({ error: `Category must be one of: ${categories.join(', ')}` });
+      }
+
+      filter.category = req.query.category;
+    }
+
+    const products = await Product.find(filter);
+    res.json(products);
+  } catch (err) {
+    next(err);
+  }
+});
+
+app.get('/api/product/:id', async (req, res, next) => {
+  try {
+    if (!mongoose.isObjectIdOrHexString(req.params.id)) {
+      return res.status(400).json({ error: 'Invalid product ID' });
+    }
+
+    const product = await Product.findById(req.params.id);
+    if (!product) {
+      return res.status(404).json({ error: 'Product not found' });
+    }
+
+    res.json(product);
+  } catch (err) {
+    next(err);
+  }
+});
+
+app.post('/api/product', async (req, res, next) => {
+  try {
+    if (!isProductBody(req.body)) {
+      return res.status(400).json({ error: 'Product body must be a JSON object' });
+    }
+
+    const unknownFields = Object.keys(req.body).filter((field) => !productFields.includes(field));
+    if (unknownFields.length > 0) {
+      return res.status(400).json({ error: `Unknown product field(s): ${unknownFields.join(', ')}` });
+    }
+
+    const product = await Product.create(req.body);
+    res.status(201).json(product);
+  } catch (err) {
+    next(err);
+  }
+});
+
+app.put('/api/product/:id', async (req, res, next) => {
+  try {
+    if (!mongoose.isObjectIdOrHexString(req.params.id)) {
+      return res.status(400).json({ error: 'Invalid product ID' });
+    }
+    if (!isProductBody(req.body) || Object.keys(req.body).length === 0) {
+      return res.status(400).json({ error: 'Product body must be a non-empty JSON object' });
+    }
+
+    const unknownFields = Object.keys(req.body).filter((field) => !productFields.includes(field));
+    if (unknownFields.length > 0) {
+      return res.status(400).json({ error: `Unknown product field(s): ${unknownFields.join(', ')}` });
+    }
+
+    const product = await Product.findByIdAndUpdate(req.params.id, req.body, {
+      new: true,
+      runValidators: true
+    });
+    if (!product) {
+      return res.status(404).json({ error: 'Product not found' });
+    }
+
+    res.json(product);
+  } catch (err) {
+    next(err);
+  }
+});
+
+app.delete('/api/product/:id', async (req, res, next) => {
+  try {
+    if (!mongoose.isObjectIdOrHexString(req.params.id)) {
+      return res.status(400).json({ error: 'Invalid product ID' });
+    }
+
+    const product = await Product.findByIdAndDelete(req.params.id);
+    if (!product) {
+      return res.status(404).json({ error: 'Product not found' });
+    }
+
+    res.json({ message: 'Product deleted', product });
+  } catch (err) {
+    next(err);
+  }
+});
 
 
 // ========== Orders routes (member 3) ==========
@@ -36,6 +148,12 @@ app.use('/api', (req, res) => {
 app.use((err, req, res, next) => {
   if (err.type === 'entity.parse.failed') {
     return res.status(400).json({ error: 'Invalid JSON body' });
+  }
+  if (err.name === 'ValidationError' || err.name === 'CastError') {
+    return res.status(400).json({ error: err.message });
+  }
+  if (err.code === 11000) {
+    return res.status(409).json({ error: 'A product with these values already exists' });
   }
   console.error(err);
   res.status(500).json({ error: 'Server error' });
