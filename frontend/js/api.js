@@ -5,12 +5,12 @@
    Express + MongoDB backend instead of hardcoded Phase 1 data.
    ========================================================================== */
 
+const LIVE_SERVER_PORTS = new Set(['5500', '5501', '3000', '8080']);
+
 const API_BASE_URL =
   window.CEVIA_API_URL ||
   (window.location.protocol === 'file:' ||
-  (window.location.hostname &&
-    window.location.port &&
-    window.location.port !== '5000')
+  LIVE_SERVER_PORTS.has(window.location.port)
     ? 'http://localhost:5000/api'
     : '/api');
 
