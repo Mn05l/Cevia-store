@@ -236,7 +236,7 @@ function validateOrderPayload(body) {
         return;
       }
       const productId = item.product || item.id;
-      if (!productId || !mongoose.isValidObjectId(String(productId))) {
+      if (!productId || !mongoose.isObjectIdOrHexString(String(productId))) {
         errors.push(`items[${index}].product must be a valid product ID`);
       }
       const qty = Number(item.qty);
@@ -278,7 +278,7 @@ app.get('/api/orders', async (req, res, next) => {
 
 app.get('/api/orders/:id', async (req, res, next) => {
   try {
-    if (!mongoose.isValidObjectId(req.params.id)) {
+    if (!mongoose.isObjectIdOrHexString(req.params.id)) {
       return res.status(400).json({ error: 'Invalid order ID' });
     }
 
