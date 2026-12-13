@@ -1,7 +1,10 @@
-const featuredProducts = getFeaturedProducts();
+
 
 const productsGrid = document.getElementById('featured-products-grid');
-
+async function loadFeaturedProducts() {
+  if (!productsGrid) return;
+  try {
+    const featuredProducts = await CeviaAPI.fetchFeaturedProducts();
 productsGrid.innerHTML = featuredProducts.map(product => `
     <a href="product.html?id=${product.id}" class="product-card">
 
@@ -17,6 +20,12 @@ productsGrid.innerHTML = featuredProducts.map(product => `
 
     </a>
 `).join('');
+  } catch (error) {
+    console.error('Error loading featured products:', error);
+  }
+}
+
+loadFeaturedProducts();
 
 /* ---------- Testimonials slider ----------
    The reviews are shown in pages: 2 per page on wide screens (the original
