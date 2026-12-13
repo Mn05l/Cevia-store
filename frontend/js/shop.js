@@ -151,7 +151,8 @@ function resetFilters() {
   genderSelect.value = 'all';
   categorySelect.value = 'all';
   sortSelect.value = 'default';
- 
+   render();
+   
   searchInput.focus();
 }
 
