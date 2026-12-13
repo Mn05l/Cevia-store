@@ -34,6 +34,8 @@
     <main class="product-page">
         <a class="product-back" href="shop.html"><span aria-hidden="true">←</span> Back to shop</a>
 
+        <p id="product-loading" role="status" hidden>Loading product details…</p>
+
         <article class="product-detail" id="product-detail" aria-labelledby="product-name" hidden>
             <header class="product-heading">
                 <p class="product-family" id="product-family"></p>
@@ -63,9 +65,9 @@
             </div>
         </article>
 
-        <section class="product-missing" id="product-missing" hidden>
-            <h1>Product not found</h1>
-            <p>Visit the shop to choose a fragrance.</p>
+        <section class="product-missing" id="product-error" hidden>
+            <h1 id="product-error-heading">Product not found</h1>
+            <p id="product-error-message">Visit the shop to choose a fragrance.</p>
         </section>
         <noscript><p>Enable JavaScript to see the product details.</p></noscript>
     </main>
@@ -95,7 +97,7 @@
         </div>
     </footer>
 
-    <script src="js/products.js"></script>
+    <script src="js/api.js"></script>
     <script src="js/storage.js"></script>
     <script src="js/product.js"></script>
 </body>
