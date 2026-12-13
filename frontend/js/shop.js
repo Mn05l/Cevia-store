@@ -3,7 +3,7 @@
    Owner: member 4
    Depends on (loaded before this file): products.js, storage.js
    ========================================================================== */
-
+let apiProducts = [];
 const searchInput = document.getElementById('shop-search');
 const genderSelect = document.getElementById('shop-gender');
 const categorySelect = document.getElementById('shop-category');
@@ -47,7 +47,7 @@ function getFilters() {
 function filterProducts() {
   const { query, gender, category } = getFilters();
 
-  return products.filter(product => {
+ return apiProducts.filter(product => {
     const matchesGender = gender === 'all' || product.gender === gender;
     const matchesCategory = category === 'all' || product.category === category;
     const matchesQuery = query === '' || product.name.toLowerCase().includes(query);
@@ -128,7 +128,7 @@ function createCard(product) {
 }
 
 function updateCount(shown) {
-  const total = products.length;
+  const total = apiProducts.length;
   if (shown === 0) {
     countEl.textContent = 'No fragrances match your search.';
   } else {
@@ -151,7 +151,7 @@ function resetFilters() {
   genderSelect.value = 'all';
   categorySelect.value = 'all';
   sortSelect.value = 'default';
-  render();
+ 
   searchInput.focus();
 }
 
@@ -172,8 +172,25 @@ document.getElementById('shop-empty-reset').addEventListener('click', resetFilte
 document.getElementById('shop-form').addEventListener('submit', event => {
   event.preventDefault();
 });
+async function loadShopProducts() {
+  try {
+    grid.innerHTML = '<li>Loading products...</li>';
 
-render();
+    apiProducts = await CeviaAPI.fetchProducts();
+
+    render();
+
+  } catch (error) {
+    console.error('Failed to load products:', error);
+
+    grid.hidden = true;
+    emptyBox.hidden = false;
+    countEl.textContent = 'Could not load products. Please try again.';
+  }
+}
+
+loadShopProducts();
+
 
 /* ---------- TEMP: theme icon ----------
    Copy of the inline script in index.html. Delete this block when the team
