@@ -1,8 +1,17 @@
-function renderProductDetails(product) {
+function renderProductDetails() {
+  const id = new URLSearchParams(location.search).get('id');
+  const product = getProductById(id);
+
+  if (!product) {
+    document.title = 'Product not found | CEVIA Perfume Store';
+    document.getElementById('product-missing').hidden = false;
+    return;
+  }
+
   document.title = `${product.name} | CEVIA Perfume Store`;
   document.getElementById('product-name').textContent = product.name;
   document.getElementById('product-family').textContent = `${product.category} fragrance`;
-  document.getElementById('product-price').textContent = `${product.price.toLocaleString('en-US')} EGP`;
+  document.getElementById('product-price').textContent = formatPrice(product.price);
   document.getElementById('product-stock').textContent = product.inStock ? 'In stock' : 'Out of stock';
   document.getElementById('product-description').textContent = product.description;
   document.getElementById('product-size').textContent = product.size;
@@ -32,28 +41,4 @@ function renderProductDetails(product) {
   document.getElementById('product-detail').hidden = false;
 }
 
-async function loadProductDetails() {
-  const id = new URLSearchParams(location.search).get('id')?.trim();
-  const loading = document.getElementById('product-loading');
-  loading.hidden = false;
-
-  try {
-    const product = await CeviaAPI.fetchProductById(id);
-    // The shared client exposes the MongoDB _id as product.id.
-    if (typeof product?.id !== 'string') throw new Error('Unexpected product response');
-    renderProductDetails(product);
-  } catch (error) {
-    const heading = document.getElementById('product-error-title');
-    if (error.status !== 400 && error.status !== 404) {
-      heading.textContent = 'Could not load product details';
-      document.getElementById('product-error-message').textContent =
-        'Refresh the page to try again.';
-    }
-    document.title = `${heading.textContent} | CEVIA Perfume Store`;
-    document.getElementById('product-missing').hidden = false;
-  } finally {
-    loading.hidden = true;
-  }
-}
-
-loadProductDetails();
+renderProductDetails();
