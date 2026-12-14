@@ -495,10 +495,12 @@
 }
 
 .checkout-item-thumb {
-  width: 3.5rem;
-  aspect-ratio: 2 / 3;
-  object-fit: cover;
+  width: 5rem;
+  height: 5rem;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
   display: block;
+  background-color: var(--color-surface-subtle);
 }
 
 .checkout-item-info {

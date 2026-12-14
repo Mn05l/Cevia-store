@@ -5,13 +5,18 @@
   const ORDERS_KEY = 'cevia_orders';
   const SESSION_KEY = 'cevia_user';
 
+  let availableProducts = [];
+
   function resolveCartItems() {
     const rawCart = getCart();
     const items = [];
     const removedNames = [];
 
     rawCart.forEach((entry) => {
-      const product = getProductById(entry.id);
+      const product = availableProducts.find(
+        (item) => String(item.id) === String(entry.id)
+      );
+
       const qty = Math.floor(Number(entry.qty));
 
       if (!product || !Number.isFinite(qty) || qty <= 0) {
@@ -26,6 +31,7 @@
       }
 
       const clampedQty = Math.min(qty, MAX_ITEM_QTY);
+
       if (clampedQty !== qty) {
         updateCartQty(product.id, clampedQty);
       }
@@ -45,8 +51,15 @@
       subtotal += product.price * qty;
     });
 
-    const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
-    const remainingForFreeShipping = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+    const shipping =
+      subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD
+        ? 0
+        : SHIPPING_FEE;
+
+    const remainingForFreeShipping = Math.max(
+      0,
+      FREE_SHIPPING_THRESHOLD - subtotal
+    );
 
     return {
       itemCount,
@@ -106,7 +119,10 @@
     decBtn.className = 'qty-btn';
     decBtn.dataset.action = 'decrease';
     decBtn.textContent = '−';
-    decBtn.setAttribute('aria-label', `Decrease quantity of ${product.name}`);
+    decBtn.setAttribute(
+      'aria-label',
+      `Decrease quantity of ${product.name}`
+    );
 
     const qtySpan = document.createElement('span');
     qtySpan.className = 'qty-value';
@@ -118,7 +134,10 @@
     incBtn.dataset.action = 'increase';
     incBtn.textContent = '+';
     incBtn.disabled = qty >= MAX_ITEM_QTY;
-    incBtn.setAttribute('aria-label', `Increase quantity of ${product.name}`);
+    incBtn.setAttribute(
+      'aria-label',
+      `Increase quantity of ${product.name}`
+    );
 
     stepper.append(decBtn, qtySpan, incBtn);
 
@@ -127,20 +146,26 @@
     removeBtn.className = 'cart-remove-btn';
     removeBtn.dataset.action = 'remove';
     removeBtn.textContent = 'Remove';
-    removeBtn.setAttribute('aria-label', `Remove ${product.name} from cart`);
+    removeBtn.setAttribute(
+      'aria-label',
+      `Remove ${product.name} from cart`
+    );
 
     controls.append(lineTotal, stepper, removeBtn);
     li.append(thumbLink, details, controls);
+
     return li;
   }
 
   function showNotice(el, message) {
     if (!el) return;
+
     if (!message) {
       el.hidden = true;
       el.textContent = '';
       return;
     }
+
     el.textContent = message;
     el.hidden = false;
   }
@@ -180,20 +205,31 @@
         return;
       }
 
-      subtitleEl.textContent = `${totals.itemCount} ${totals.itemCount === 1 ? 'item' : 'items'} in your cart`;
+      subtitleEl.textContent =
+        `${totals.itemCount} ${totals.itemCount === 1 ? 'item' : 'items'} in your cart`;
+
       emptyEl.hidden = true;
       contentEl.hidden = false;
 
       const fragment = document.createDocumentFragment();
-      items.forEach((item) => fragment.append(buildCartItemRow(item)));
+
+      items.forEach((item) => {
+        fragment.append(buildCartItemRow(item));
+      });
+
       listEl.replaceChildren(fragment);
 
       subtotalEl.textContent = formatPrice(totals.subtotal);
-      shippingEl.textContent = totals.shipping === 0 ? 'Free' : formatPrice(totals.shipping);
+
+      shippingEl.textContent =
+        totals.shipping === 0 ? 'Free' : formatPrice(totals.shipping);
+
       totalEl.textContent = formatPrice(totals.total);
-      shippingNoteEl.textContent = totals.shipping === 0
-        ? 'Your order qualifies for free shipping across Egypt.'
-        : `Add ${formatPrice(totals.remainingForFreeShipping)} more to unlock free shipping.`;
+
+      shippingNoteEl.textContent =
+        totals.shipping === 0
+          ? 'Your order qualifies for free shipping across Egypt.'
+          : `Add ${formatPrice(totals.remainingForFreeShipping)} more to unlock free shipping.`;
     }
 
     listEl.addEventListener('click', (event) => {
@@ -203,25 +239,48 @@
       const row = btn.closest('.cart-item');
       if (!row) return;
 
-      const productId = Number(row.dataset.productId);
-      const currentEntry = getCart().find((item) => item.id === productId);
+      const productId = String(row.dataset.productId);
+
+      const currentEntry = getCart().find(
+        (item) => String(item.id) === productId
+      );
+
       if (!currentEntry) {
         render('');
         return;
       }
 
+      const product = availableProducts.find(
+        (item) => String(item.id) === productId
+      );
+
       const action = btn.dataset.action;
+
       if (action === 'increase') {
-        updateCartQty(productId, Math.min(currentEntry.qty + 1, MAX_ITEM_QTY));
+        updateCartQty(
+          productId,
+          Math.min(Number(currentEntry.qty) + 1, MAX_ITEM_QTY)
+        );
+
         render('');
+
       } else if (action === 'decrease') {
-        const product = currentEntry.qty === 1 ? getProductById(productId) : null;
-        updateCartQty(productId, currentEntry.qty - 1);
-        render(product ? `Removed ${product.name} from your cart.` : '');
+        updateCartQty(productId, Number(currentEntry.qty) - 1);
+
+        render(
+          Number(currentEntry.qty) === 1 && product
+            ? `Removed ${product.name} from your cart.`
+            : ''
+        );
+
       } else if (action === 'remove') {
-        const product = getProductById(productId);
         removeFromCart(productId);
-        render(product ? `Removed ${product.name} from your cart.` : '');
+
+        render(
+          product
+            ? `Removed ${product.name} from your cart.`
+            : ''
+        );
       }
     });
 
@@ -264,14 +323,18 @@
     price.textContent = formatPrice(product.price * qty);
 
     li.append(img, info, price);
+
     return li;
   }
 
   function setFieldError(input, errorEl, message) {
     if (!input || !errorEl) return;
+
     const hasError = Boolean(message);
+
     input.classList.toggle('is-invalid', hasError);
     input.setAttribute('aria-invalid', hasError ? 'true' : 'false');
+
     errorEl.textContent = message || '';
   }
 
@@ -279,6 +342,7 @@
     const year = new Date().getFullYear();
     const stamp = String(Date.now()).slice(-4);
     const rand = String(Math.floor(1000 + Math.random() * 9000));
+
     return `CEV-${year}-${stamp}${rand.slice(0, 2)}`;
   }
 
@@ -286,35 +350,53 @@
     try {
       const existing = JSON.parse(localStorage.getItem(ORDERS_KEY));
       const orders = Array.isArray(existing) ? existing : [];
+
       orders.unshift(order);
-      localStorage.setItem(ORDERS_KEY, JSON.stringify(orders.slice(0, 20)));
+
+      localStorage.setItem(
+        ORDERS_KEY,
+        JSON.stringify(orders.slice(0, 20))
+      );
     } catch (error) {}
   }
 
   function getSignedInUser() {
     const stores = [localStorage, sessionStorage];
+
     for (const store of stores) {
       try {
         const raw = store.getItem(SESSION_KEY);
         if (!raw) continue;
+
         const user = JSON.parse(raw);
-        if (user && typeof user === 'object') return user;
+
+        if (user && typeof user === 'object') {
+          return user;
+        }
       } catch (error) {}
     }
+
     return null;
   }
 
   function isValidExpiry(value) {
     const match = /^(\d{2})\s*\/\s*(\d{2})$/.exec(value.trim());
+
     if (!match) return false;
+
     const month = Number(match[1]);
     const year = 2000 + Number(match[2]);
+
     if (month < 1 || month > 12) return false;
 
     const now = new Date();
     const currentYear = now.getFullYear();
     const currentMonth = now.getMonth() + 1;
-    return year > currentYear || (year === currentYear && month >= currentMonth);
+
+    return (
+      year > currentYear ||
+      (year === currentYear && month >= currentMonth)
+    );
   }
 
   function initCheckoutPage() {
@@ -374,19 +456,30 @@
     };
 
     const user = getSignedInUser();
+
     if (user) {
-      if (user.name && !fields.name.input.value) fields.name.input.value = user.name;
-      if (user.email && !fields.email.input.value) fields.email.input.value = user.email;
+      if (user.name && !fields.name.input.value) {
+        fields.name.input.value = user.name;
+      }
+
+      if (user.email && !fields.email.input.value) {
+        fields.email.input.value = user.email;
+      }
     }
 
     function getSelectedPayment() {
-      const checked = form.querySelector('input[name="paymentMethod"]:checked');
+      const checked = form.querySelector(
+        'input[name="paymentMethod"]:checked'
+      );
+
       return checked ? checked.value : 'cod';
     }
 
     function syncPaymentFields() {
       const isCard = getSelectedPayment() === 'card';
+
       cardFieldsEl.hidden = !isCard;
+
       if (!isCard) {
         setFieldError(fields.cardNumber.input, fields.cardNumber.error, '');
         setFieldError(fields.cardExpiry.input, fields.cardExpiry.error, '');
@@ -400,10 +493,15 @@
 
     Object.values(fields).forEach(({ input, error }) => {
       if (!input) return;
+
       const clear = () => {
         setFieldError(input, error, '');
-        if (formErrorEl) formErrorEl.textContent = '';
+
+        if (formErrorEl) {
+          formErrorEl.textContent = '';
+        }
       };
+
       input.addEventListener('input', clear);
       input.addEventListener('change', clear);
     });
@@ -421,22 +519,33 @@
 
       if (items.length === 0) {
         if (headingEl) headingEl.hidden = true;
+
         contentEl.hidden = true;
         emptyEl.hidden = false;
+
         listEl.replaceChildren();
+
         return null;
       }
 
       if (headingEl) headingEl.hidden = false;
+
       emptyEl.hidden = true;
       contentEl.hidden = false;
 
       const fragment = document.createDocumentFragment();
-      items.forEach((item) => fragment.append(buildCheckoutItemRow(item)));
+
+      items.forEach((item) => {
+        fragment.append(buildCheckoutItemRow(item));
+      });
+
       listEl.replaceChildren(fragment);
 
       subtotalEl.textContent = formatPrice(totals.subtotal);
-      shippingEl.textContent = totals.shipping === 0 ? 'Free' : formatPrice(totals.shipping);
+
+      shippingEl.textContent =
+        totals.shipping === 0 ? 'Free' : formatPrice(totals.shipping);
+
       totalEl.textContent = formatPrice(totals.total);
 
       return { items, totals };
@@ -447,41 +556,51 @@
 
       function fail(field, message) {
         setFieldError(field.input, field.error, message);
-        if (!firstInvalid) firstInvalid = field.input;
+
+        if (!firstInvalid) {
+          firstInvalid = field.input;
+        }
       }
 
       const nameVal = fields.name.input.value.trim();
+
       if (nameVal.length < 2) {
         fail(fields.name, 'Enter your full name (at least 2 characters).');
       }
 
       const emailVal = fields.email.input.value.trim();
+
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)) {
         fail(fields.email, 'Enter a valid email address.');
       }
 
       const phoneDigits = fields.phone.input.value.replace(/\D/g, '');
+
       if (phoneDigits.length < 10 || phoneDigits.length > 15) {
         fail(fields.phone, 'Enter a valid phone number (10 to 15 digits).');
       }
 
       const addressVal = fields.address.input.value.trim();
+
       if (addressVal.length < 5) {
         fail(fields.address, 'Enter a complete street address.');
       }
 
       const cityVal = fields.city.input.value.trim();
+
       if (!cityVal) {
         fail(fields.city, 'Select your governorate or city.');
       }
 
       const postalVal = fields.postal.input.value.trim();
+
       if (postalVal && !/^\d{5}$/.test(postalVal)) {
         fail(fields.postal, 'Postal code should be 5 digits.');
       }
 
       if (getSelectedPayment() === 'card') {
         const cardDigits = fields.cardNumber.input.value.replace(/\D/g, '');
+
         if (cardDigits.length !== 16) {
           fail(fields.cardNumber, 'Enter a 16-digit card number.');
         }
@@ -491,6 +610,7 @@
         }
 
         const cvvDigits = fields.cardCvv.input.value.trim();
+
         if (!/^\d{3,4}$/.test(cvvDigits)) {
           fail(fields.cardCvv, 'Enter a 3 or 4 digit security code.');
         }
@@ -499,82 +619,165 @@
       return firstInvalid;
     }
 
-    form.addEventListener('submit', (event) => {
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      if (formErrorEl) formErrorEl.textContent = '';
+
+      if (formErrorEl) {
+        formErrorEl.textContent = '';
+      }
 
       const snapshot = renderSummary();
+
       if (!snapshot) return;
 
       const firstInvalid = validateForm();
+
       if (firstInvalid) {
         if (formErrorEl) {
-          formErrorEl.textContent = 'Please review the highlighted fields before placing your order.';
+          formErrorEl.textContent =
+            'Please review the highlighted fields before placing your order.';
         }
+
         firstInvalid.focus();
         return;
       }
 
-      const payment = getSelectedPayment();
-      const cardDigits = fields.cardNumber.input.value.replace(/\D/g, '');
-      const paymentLabel = payment === 'card'
-        ? `Card ending in ${cardDigits.slice(-4)}`
-        : 'Cash on Delivery';
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalButtonText = submitBtn.textContent;
 
-      const order = {
-        ref: generateOrderRef(),
-        createdAt: new Date().toISOString(),
-        customer: {
-          name: fields.name.input.value.trim(),
-          email: fields.email.input.value.trim(),
-          phone: fields.phone.input.value.trim()
-        },
-        shipping: {
-          address: fields.address.input.value.trim(),
-          city: fields.city.input.value.trim(),
-          postalCode: fields.postal.input.value.trim(),
-          notes: document.getElementById('checkout-notes').value.trim()
-        },
-        paymentMethod: paymentLabel,
-        items: snapshot.items.map(({ product, qty }) => ({
-          id: product.id,
-          name: product.name,
-          size: product.size,
-          price: product.price,
-          qty
-        })),
-        totals: snapshot.totals
-      };
+      try {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Processing...';
 
-      saveOrder(order);
-      clearCart();
+        const databaseProducts = await CeviaAPI.fetchProducts();
 
-      document.getElementById('confirmation-message').textContent =
-        `Thanks, ${order.customer.name}. We recorded your order details and will send updates to ${order.customer.email}.`;
-      document.getElementById('confirmation-ref').textContent = order.ref;
-      document.getElementById('confirmation-address').textContent =
-        `${order.shipping.address}, ${order.shipping.city}${order.shipping.postalCode ? ` ${order.shipping.postalCode}` : ''}`;
-      document.getElementById('confirmation-payment').textContent = order.paymentMethod;
-      document.getElementById('confirmation-total').textContent = formatPrice(order.totals.total);
+        const orderItems = snapshot.items.map(({ product, qty }) => {
+          const dbProduct = databaseProducts.find(
+            (item) => String(item.id) === String(product.id)
+          );
 
-      const confirmList = document.getElementById('confirmation-items');
-      const confirmFrag = document.createDocumentFragment();
-      snapshot.items.forEach((item) => confirmFrag.append(buildCheckoutItemRow(item)));
-      confirmList.replaceChildren(confirmFrag);
+          if (!dbProduct) {
+            throw new Error(
+              `Product not found in database: ${product.name}`
+            );
+          }
 
-      showNotice(noticeEl, '');
-      if (headingEl) headingEl.hidden = true;
-      if (backLink) backLink.hidden = true;
-      contentEl.hidden = true;
-      emptyEl.hidden = true;
-      confirmationEl.hidden = false;
-      confirmationEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (!dbProduct.inStock) {
+            throw new Error(
+              `${product.name} is currently out of stock.`
+            );
+          }
+
+          return {
+            product: dbProduct.id,
+            qty
+          };
+        });
+
+        const orderData = {
+          ref: generateOrderRef(),
+
+          customer: {
+            name: fields.name.input.value.trim(),
+            email: fields.email.input.value.trim(),
+            phone: fields.phone.input.value.trim()
+          },
+
+          shipping: {
+            address: fields.address.input.value.trim(),
+            city: fields.city.input.value.trim(),
+            postalCode: fields.postal.input.value.trim(),
+            notes: document.getElementById('checkout-notes').value.trim()
+          },
+
+          paymentMethod: getSelectedPayment(),
+          items: orderItems
+        };
+
+        const savedOrder = await CeviaAPI.createOrder(orderData);
+
+        saveOrder(savedOrder);
+        clearCart();
+
+        document.getElementById('confirmation-message').textContent =
+          `Thanks, ${savedOrder.customer.name}. We recorded your order details and will send updates to ${savedOrder.customer.email}.`;
+
+        document.getElementById('confirmation-ref').textContent =
+          savedOrder.ref;
+
+        document.getElementById('confirmation-address').textContent =
+          `${savedOrder.shipping.address}, ${savedOrder.shipping.city}${savedOrder.shipping.postalCode ? ` ${savedOrder.shipping.postalCode}` : ''}`;
+
+        document.getElementById('confirmation-payment').textContent =
+          savedOrder.paymentMethod === 'card'
+            ? 'Card'
+            : 'Cash on Delivery';
+
+        document.getElementById('confirmation-total').textContent =
+          formatPrice(savedOrder.totals.total);
+
+        const confirmList = document.getElementById('confirmation-items');
+        const confirmFrag = document.createDocumentFragment();
+
+        snapshot.items.forEach((item) => {
+          confirmFrag.append(buildCheckoutItemRow(item));
+        });
+
+        confirmList.replaceChildren(confirmFrag);
+
+        showNotice(noticeEl, '');
+
+        if (headingEl) headingEl.hidden = true;
+        if (backLink) backLink.hidden = true;
+
+        contentEl.hidden = true;
+        emptyEl.hidden = true;
+        confirmationEl.hidden = false;
+
+        confirmationEl.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+
+      } catch (error) {
+        console.error('Checkout error:', error);
+
+        if (formErrorEl) {
+          formErrorEl.textContent =
+            error.message || 'Could not place your order. Please try again.';
+        }
+
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalButtonText;
+      }
     });
 
     syncPaymentFields();
     renderSummary();
   }
 
-  initCartPage();
-  initCheckoutPage();
+  async function initializeCartAndCheckout() {
+    try {
+      availableProducts = await CeviaAPI.fetchProducts();
+
+      initCartPage();
+      initCheckoutPage();
+
+    } catch (error) {
+      console.error('Could not load products:', error);
+
+      showNotice(
+        document.getElementById('cart-notice'),
+        'Could not load products. Please check your connection and try again.'
+      );
+
+      showNotice(
+        document.getElementById('checkout-notice'),
+        'Could not load products. Please check your connection and try again.'
+      );
+    }
+  }
+
+  initializeCartAndCheckout();
 })();
