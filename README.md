@@ -52,6 +52,8 @@ Web Programming course — Faculty of Computers and Data Science, Alexandria Uni
 
 > Always open the site from `http://localhost:5000`. If you open a page from Live Server instead, `frontend/js/api.js` falls back to `http://localhost:5000/api`, so the backend must still be running.
 
+> **Troubleshooting:** if the server fails with `querySrv ECONNREFUSED` when using MongoDB Atlas, Node.js cannot resolve the Atlas DNS record on your network. Use a local MongoDB (`mongodb://127.0.0.1:27017/cevia_store`) or change your DNS to `8.8.8.8` / `1.1.1.1`.
+
 ## Pages
 
 | Page | File |
@@ -61,12 +63,14 @@ Web Programming course — Faculty of Computers and Data Science, Alexandria Uni
 | Product details | `product.html?id=<id>` |
 | Cart | `cart.html` |
 | Checkout | `checkout.html` |
-| Manage Products (add / edit / delete) | `manage.html` |
+| Manage Products (add / edit / delete) — store-owner page, hidden from the site navigation | `manage.html` |
 | Login | `login.html` |
 | Register | `register.html` |
 | About us | `about.html` |
 | Terms | `terms.html` |
 | Privacy policy | `privacy.html` |
+
+**About the Manage Products page:** it is meant for the store owner, so it is **not linked** from the header, footer or any other page. Open it directly at **http://localhost:5000/manage.html**. This only keeps it out of the way of normal visitors; there is no login or access control on it (or on the product `POST` / `PUT` / `DELETE` routes), because authentication is outside the scope of this course project.
 
 ## Data model
 **Product** (main collection): `name`*, `gender`* (men / women / unisex), `category`* (floral / woody / oriental / fresh / citrus / musky), `size`*, `price`* (≥ 0), `image`*, `description`, `featured`, `inStock`, timestamps. (* required)
@@ -98,10 +102,20 @@ curl -X POST http://localhost:5000/api/products -H "Content-Type: application/js
 ```
 
 ## Screenshots
-Add light and dark screenshots to `frontend/docs/` and link them here:
-- Landing page — light / dark
-- Shop — light / dark
-- Manage Products — light / dark
+
+The following screenshots show the main pages of Cevia in both Light and Dark themes.
+
+| Page | Light Theme | Dark Theme |
+|---|---|---|
+| Home | ![Home Light](frontend/docs/screenshots/home-light.png) | ![Home Dark](frontend/docs/screenshots/home-dark.png) |
+| Shop | ![Shop Light](frontend/docs/screenshots/shop-light.png) | ![Shop Dark](frontend/docs/screenshots/shop-dark.png) |
+| About | ![About Light](frontend/docs/screenshots/about-light.png) | ![About Dark](frontend/docs/screenshots/about-dark.png) |
+| Login | ![Login Light](frontend/docs/screenshots/login-light.png) | ![Login Dark](frontend/docs/screenshots/login-dark.png) |
+| Register | ![Register Light](frontend/docs/screenshots/register-light.png) | ![Register Dark](frontend/docs/screenshots/register-dark.png) |
+| Product Details | ![Product Light](frontend/docs/screenshots/product-light.png) | ![Product Dark](frontend/docs/screenshots/product-dark.png) |
+| Cart | ![Cart Light](frontend/docs/screenshots/cart-light.png) | ![Cart Dark](frontend/docs/screenshots/cart-dark.png) |
+| Checkout | ![Checkout Light](frontend/docs/screenshots/checkout-light.png) | ![Checkout Dark](frontend/docs/screenshots/checkout-dark.png) |
+| Manage Products | ![Manage Light](frontend/docs/screenshots/manage-light.png) | ![Manage Dark](frontend/docs/screenshots/manage-dark.png) |
 
 ## Project structure
 ```
@@ -119,14 +133,14 @@ cevia-store/
     │   ├── components.css   shared buttons and form inputs
     │   ├── layout.css       header and footer
     │   ├── hero.css, sections.css                 landing page
-    │   └── shop.css, product.css, cart.css, auth.css, info.css
+    │   └── shop.css, product.css, cart.css, manage.css, auth.css, info.css
     ├── js/
     │   ├── api.js           all fetch() calls to the backend
     │   ├── theme.js         dark/light theme
     │   ├── storage.js       cart helpers (localStorage)
     │   └── home.js, shop.js, product.js, cart.js, manage.js, auth.js
     ├── assets/              images/ (products, hero, banners), icons/, fonts/
-    └── docs/                style-guide.md, screenshots
+    └── docs/                style-guide.md, screenshots/
 ```
 All HTML files live in `frontend/`, so every page uses the same paths (`css/...`, `js/...`, `assets/...`). Never use `../`.
 
