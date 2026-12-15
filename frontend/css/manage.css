@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Cevia — Manage products page (Phase 2, member 7)
+   Only variables from variables.css are used for colors, fonts and sizes.
+   ========================================================================== */
+
+/* Same header treatment as the shop page (inner page, solid line under it) */
+.site-header::after { content: none; }
+.site-header { border-bottom: 1px solid var(--color-border-header); }
+
+.manage-hero {
+  background-color: var(--color-bg-footer-bar);
+  background-image:
+    linear-gradient(var(--overlay-image-medium), var(--overlay-image-medium)),
+    var(--gradient-hero),
+    url("../assets/images/hero/hero-perfume.jpg");
+  background-size: cover;
+  background-position: center 70%;
+  color: var(--color-text-on-image);
+  text-align: center;
+  padding: 11rem 4% var(--spacing-xl);
+}
+.manage-hero h1 {
+  color: var(--color-text-on-image);
+  font-size: var(--text-hero);
+  line-height: var(--leading-tight);
+  margin-bottom: var(--spacing-md);
+}
+.manage-eyebrow {
+  margin: 0 0 var(--spacing-sm);
+  color: var(--color-accent);
+  font-family: var(--font-accent);
+  font-size: var(--text-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+.manage-intro { max-width: 40rem; margin: 0 auto; color: var(--color-text-on-image); }
+
+.manage-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-xl);
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: var(--spacing-xl) 4%;
+}
+
+.manage-form,
+.manage-list-box {
+  background-color: var(--color-surface-card);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+}
+.manage-form h2,
+.manage-list-box h2 { font-size: var(--text-h3); margin-bottom: var(--spacing-md); }
+.manage-form.is-editing { border-color: var(--color-accent); }
+
+.manage-row { display: grid; gap: 0 var(--spacing-md); grid-template-columns: minmax(0, 1fr); }
+.manage-form select.form-input { background-color: var(--color-bg-page); }
+
+.field-hint { margin: 6px 0 0; font-size: var(--text-sm); }
+.field-error { margin: 6px 0 0; font-size: var(--text-sm); color: var(--color-error); }
+.field-error[hidden], .manage-message[hidden], .manage-status[hidden], .manage-form [hidden] { display: none; }
+
+.manage-checks { display: flex; flex-wrap: wrap; gap: var(--spacing-md); margin: var(--spacing-sm) 0 var(--spacing-md); }
+.manage-checks label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.manage-checks input { accent-color: var(--color-accent); width: 18px; height: 18px; }
+
+.manage-message { margin: 0 0 var(--spacing-md); padding: 10px 14px; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); }
+.manage-message.is-error { border-color: var(--color-error); color: var(--color-error); }
+.manage-actions { display: flex; flex-wrap: wrap; gap: var(--spacing-sm); }
+
+.manage-status { padding: var(--spacing-md); text-align: center; border: 1px dashed var(--color-border-subtle); border-radius: var(--radius-md); }
+.manage-status p { margin: 0 0 var(--spacing-md); }
+.manage-status.is-error { border-color: var(--color-error); }
+
+.manage-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-sm); }
+.manage-item {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: var(--spacing-sm) var(--spacing-md);
+  align-items: center;
+  padding: var(--spacing-sm);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+}
+.manage-item.is-editing { border-color: var(--color-accent); }
+.manage-thumb { width: 56px; height: 76px; object-fit: cover; border-radius: 4px; background: var(--color-surface-subtle); }
+.manage-item h3 { font-size: var(--text-ui); margin: 0 0 2px; }
+.manage-item p { margin: 0; font-size: var(--text-sm); }
+.manage-item .manage-price { color: var(--color-accent); font-weight: var(--font-weight-semibold); }
+.manage-item .manage-flags { margin-top: 2px; }
+.manage-item-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--spacing-sm); }
+.manage-item-actions .btn { padding: 8px 16px; font-size: var(--text-sm); }
+.btn-danger { border-color: var(--color-error); color: var(--color-error); background: transparent; }
+.btn-danger:hover { background: var(--color-error); color: var(--color-bg-page); }
+
+@media (min-width: 601px) {
+  .manage-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .manage-item { grid-template-columns: 56px minmax(0, 1fr) auto; }
+  .manage-item-actions { grid-column: auto; }
+}
+@media (min-width: 981px) {
+  .manage-layout { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; }
+}
