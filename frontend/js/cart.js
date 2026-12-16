@@ -338,14 +338,6 @@
     errorEl.textContent = message || '';
   }
 
-  function generateOrderRef() {
-    const year = new Date().getFullYear();
-    const stamp = String(Date.now()).slice(-4);
-    const rand = String(Math.floor(1000 + Math.random() * 9000));
-
-    return `CEV-${year}-${stamp}${rand.slice(0, 2)}`;
-  }
-
   function saveOrder(order) {
     try {
       const existing = JSON.parse(localStorage.getItem(ORDERS_KEY));
@@ -675,8 +667,6 @@
         });
 
         const orderData = {
-          ref: generateOrderRef(),
-
           customer: {
             name: fields.name.input.value.trim(),
             email: fields.email.input.value.trim(),

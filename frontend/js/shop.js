@@ -1,7 +1,7 @@
 /* ==========================================================================
    Cevia — Shop page (search + filters)
    Owner: member 4
-   Depends on (loaded before this file): products.js, storage.js
+   Depends on (loaded before this file): utils.js, api.js, storage.js
    ========================================================================== */
 let apiProducts = [];
 const searchInput = document.getElementById('shop-search');
@@ -59,7 +59,7 @@ function filterProducts() {
 
 // Sorting runs AFTER filtering and works on a copy, so the shared `products`
 // array (used by other pages) is never reordered.
-// "default" keeps the original order of products.js.
+// "default" keeps the order the server sent.
 function sortProducts(list) {
   const sorted = [...list];
 

@@ -1,27 +1,70 @@
-
-
 const productsGrid = document.getElementById('featured-products-grid');
+
+// Cards are built with createElement/textContent (not innerHTML): a product
+// name or image path saved from the Manage page can never run as HTML/JS.
+function createFeaturedCard(product) {
+    const link = document.createElement('a');
+    link.href = `product.html?id=${encodeURIComponent(product.id)}`;
+    link.className = 'product-card';
+
+    const imageBox = document.createElement('div');
+    imageBox.className = 'product-image';
+    const img = document.createElement('img');
+    img.src = product.image;
+    img.alt = product.name;
+    imageBox.appendChild(img);
+
+    const info = document.createElement('div');
+    info.className = 'product-info';
+    const title = document.createElement('h3');
+    title.textContent = product.name;
+    const category = document.createElement('p');
+    category.className = 'product-category';
+    category.textContent = product.category;
+    const price = document.createElement('p');
+    price.className = 'product-price';
+    price.textContent = formatPrice(product.price);
+    info.append(title, category, price);
+
+    link.append(imageBox, info);
+    return link;
+}
+
+// One message that spans the whole grid (used for loading, empty and error).
+function showFeaturedMessage(text, withRetry) {
+    const message = document.createElement('p');
+    message.className = 'featured-message';
+    message.style.gridColumn = '1 / -1';
+    message.style.textAlign = 'center';
+    message.style.margin = '0';
+    message.textContent = text;
+    if (withRetry) {
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'btn';
+        retry.textContent = 'Try again';
+        retry.addEventListener('click', loadFeaturedProducts);
+        message.append(' ', retry);
+    }
+    productsGrid.replaceChildren(message);
+}
+
 async function loadFeaturedProducts() {
   if (!productsGrid) return;
+  productsGrid.setAttribute('aria-busy', 'true');
+  showFeaturedMessage('Loading fragrances…', false);
   try {
     const featuredProducts = await CeviaAPI.fetchFeaturedProducts();
-productsGrid.innerHTML = featuredProducts.map(product => `
-    <a href="product.html?id=${product.id}" class="product-card">
-
-        <div class="product-image">
-            <img src="${product.image}" alt="${product.name}">
-        </div>
-
-        <div class="product-info">
-            <h3>${product.name}</h3>
-            <p class="product-category">${product.category}</p>
-            <p class="product-price">${formatPrice(product.price)}</p>
-        </div>
-
-    </a>
-`).join('');
+    if (featuredProducts.length === 0) {
+      showFeaturedMessage('No featured fragrances right now. Please check back soon.', false);
+    } else {
+      productsGrid.replaceChildren(...featuredProducts.map(createFeaturedCard));
+    }
   } catch (error) {
     console.error('Error loading featured products:', error);
+    showFeaturedMessage('We could not load the fragrances. Please check your connection and try again.', true);
+  } finally {
+    productsGrid.removeAttribute('aria-busy');
   }
 }
 
