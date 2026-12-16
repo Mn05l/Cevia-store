@@ -1,9 +1,18 @@
 const CART_KEY = 'cevia_cart';
 
+// Product ids are MongoDB ObjectId strings (24 hex characters).
+// Old Phase 1 entries (numeric ids) and corrupt entries are ignored,
+// so the header badge always matches what the cart page can show.
+const CART_ID_PATTERN = /^[a-f0-9]{24}$/i;
+
 function getCart() {
   try {
     const cart = JSON.parse(localStorage.getItem(CART_KEY));
-    return Array.isArray(cart) ? cart : [];
+    if (!Array.isArray(cart)) return [];
+    return cart
+      .filter(item => item && typeof item.id === 'string' && CART_ID_PATTERN.test(item.id))
+      .map(item => ({ id: item.id, qty: Math.floor(Number(item.qty)) }))
+      .filter(item => Number.isFinite(item.qty) && item.qty > 0);
   } catch (error) {
     return [];
   }
@@ -78,3 +87,11 @@ function updateCartBadge() {
 }
 
 document.addEventListener('DOMContentLoaded', updateCartBadge);
+
+// Page restored from the back/forward cache: DOMContentLoaded does not run again.
+window.addEventListener('pageshow', updateCartBadge);
+
+// The cart changed in another tab or window of the same site.
+window.addEventListener('storage', event => {
+  if (event.key === CART_KEY || event.key === null) updateCartBadge();
+});

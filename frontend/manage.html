@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Products | CEVIA Perfume Store</title>
+
+    <link rel="icon" type="image/png" href="assets/images/logo/favicon.png?v=2">
+
+    <script src="js/theme.js"></script>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/manage.css">
+</head>
+
+<body>
+    <!-- Header: same markup as index.html (shared block, owned by member 2) -->
+    <header class="site-header">
+        <a href="index.html" class="logo">
+            <img src="assets/images/logo/cevia-logo.png" alt="CEVIA Logo">
+        </a>
+
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="about.html">About</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </nav>
+        <div class="header-actions">
+            <button
+                class="theme-toggle"
+                type="button"
+                onclick="toggleTheme()"
+                aria-label="Toggle theme">
+                ☾
+            </button>
+            <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+                Cart
+                <span data-cart-count>0</span>
+            </a>
+            <a href="shop.html" class="header-btn">
+                Shop Now
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section class="manage-hero">
+            <p class="manage-eyebrow">Store admin</p>
+            <h1>Manage Products</h1>
+            <p class="manage-intro">Add a new fragrance, edit an existing one, or remove it. Changes are saved in the database and appear in the shop immediately.</p>
+        </section>
+
+        <section class="manage-layout">
+            <form class="manage-form" id="manage-form" novalidate autocomplete="off" aria-labelledby="manage-form-title">
+                <h2 id="manage-form-title">Add a product</h2>
+
+                <div class="form-group">
+                    <label class="form-label" for="f-name">Name</label>
+                    <input class="form-input" id="f-name" name="name" type="text" maxlength="80" required>
+                    <p class="field-error" data-error-for="name" hidden></p>
+                </div>
+
+                <div class="manage-row">
+                    <div class="form-group">
+                        <label class="form-label" for="f-gender">Gender</label>
+                        <select class="form-input" id="f-gender" name="gender" required></select>
+                        <p class="field-error" data-error-for="gender" hidden></p>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="f-category">Fragrance family</label>
+                        <select class="form-input" id="f-category" name="category" required></select>
+                        <p class="field-error" data-error-for="category" hidden></p>
+                    </div>
+                </div>
+
+                <div class="manage-row">
+                    <div class="form-group">
+                        <label class="form-label" for="f-size">Size</label>
+                        <input class="form-input" id="f-size" name="size" type="text" placeholder="e.g. 100ml" maxlength="20" required>
+                        <p class="field-error" data-error-for="size" hidden></p>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="f-price">Price (EGP)</label>
+                        <input class="form-input" id="f-price" name="price" type="number" min="0" step="1" inputmode="numeric" required>
+                        <p class="field-error" data-error-for="price" hidden></p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="f-image">Image path</label>
+                    <input class="form-input" id="f-image" name="image" type="text" list="image-options" placeholder="assets/images/products/cevia-001.jpg" required>
+                    <datalist id="image-options"></datalist>
+                    <p class="field-hint">Use an image that already exists in the project (pick one from the list).</p>
+                    <p class="field-error" data-error-for="image" hidden></p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="f-description">Description</label>
+                    <textarea class="form-input" id="f-description" name="description" rows="3" maxlength="400"></textarea>
+                </div>
+
+                <div class="manage-checks">
+                    <label><input type="checkbox" id="f-featured" name="featured"> Featured on the home page</label>
+                    <label><input type="checkbox" id="f-inStock" name="inStock" checked> In stock</label>
+                </div>
+
+                <p class="manage-message" id="manage-message" role="status" aria-live="polite" hidden></p>
+
+                <div class="manage-actions">
+                    <button class="btn" type="submit" id="manage-submit">Add product</button>
+                    <button class="btn btn-outline" type="button" id="manage-cancel" hidden>Cancel editing</button>
+                </div>
+            </form>
+
+            <section class="manage-list-box" aria-labelledby="manage-list-title">
+                <h2 id="manage-list-title">Products <span id="manage-total"></span></h2>
+                <div id="manage-status" class="manage-status" hidden></div>
+                <ul class="manage-list" id="manage-list"></ul>
+            </section>
+        </section>
+    </main>
+
+    <!-- Footer: same markup as index.html (shared block, owned by member 3) -->
+    <footer class="site-footer">
+        <div class="footer-content">
+
+            <div class="footer-brand">
+                <h2>CEVIA</h2>
+                <p>Discover the fragrance that defines you.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About Us</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms &amp; Conditions</a>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p>Email: info@cevia.com</p>
+                <p>Egypt</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 CEVIA. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/manage.js"></script>
+</body>
+</html>
