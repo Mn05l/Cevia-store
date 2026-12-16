@@ -136,6 +136,7 @@ cevia-store/
     │   └── shop.css, product.css, cart.css, manage.css, auth.css, info.css
     ├── js/
     │   ├── api.js           all fetch() calls to the backend
+    │   ├── utils.js         shared constants (GENDERS, CATEGORIES) and formatPrice()
     │   ├── theme.js         dark/light theme
     │   ├── storage.js       cart helpers (localStorage)
     │   └── home.js, shop.js, product.js, cart.js, manage.js, auth.js

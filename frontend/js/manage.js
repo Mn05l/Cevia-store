@@ -5,7 +5,7 @@
      PUT /api/products/:id   DELETE /api/products/:id
    The database id (_id) is a String: never convert it with Number().
    Depends on: api.js (CeviaAPI: fetchProducts, createProduct, updateProduct,
-   deleteProduct) and products.js (GENDERS, CATEGORIES, formatPrice only)
+   deleteProduct) and utils.js (GENDERS, CATEGORIES, formatPrice)
    ========================================================================== */
 (function () {
 'use strict';
