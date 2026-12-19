@@ -1,3 +1,4 @@
+// show product
 function renderProductDetails(product) {
   document.title = `${product.name} | CEVIA Perfume Store`;
   document.getElementById('product-name').textContent = product.name;
@@ -32,6 +33,7 @@ function renderProductDetails(product) {
   document.getElementById('product-detail').hidden = false;
 }
 
+// load product from the api
 async function loadProductDetails() {
   const id = new URLSearchParams(location.search).get('id')?.trim();
   const loading = document.getElementById('product-loading');

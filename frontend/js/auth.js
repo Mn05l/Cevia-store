@@ -1,4 +1,5 @@
 (function () {
+  // login data is saved in the browser
   const USERS_KEY = 'cevia_users';
   const SESSION_KEY = 'cevia_user';
   const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -142,6 +143,7 @@
     });
   }
 
+  // login
   function initLoginForm(statusEl) {
     const form = document.getElementById('login-form');
     if (!form) return;
@@ -209,6 +211,7 @@
     });
   }
 
+  // register
   function initRegisterForm(statusEl) {
     const form = document.getElementById('register-form');
     if (!form) return;

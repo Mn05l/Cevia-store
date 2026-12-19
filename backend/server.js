@@ -1,3 +1,4 @@
+// load .env
 require('dotenv').config();
 const path = require('path');
 const express = require('express');
@@ -5,14 +6,16 @@ const cors = require('cors');
 const mongoose = require('mongoose');
 const connectDB = require('./db');
 
-// Models (members 2 and 3 use them in their routes)
+// models
 const Product = require('./models/Product');
 const Order = require('./models/Order');
 
+// create the app
 const app = express();
 const PORT = process.env.PORT || 5000;
 
 // ---------- Middleware (shared) ----------
+// cors settings
 const allowedOrigins = (process.env.CORS_ORIGINS || '')
   .split(',')
   .map((origin) => origin.trim())
@@ -37,16 +40,19 @@ app.use(
     allowedHeaders: ['Content-Type', 'Authorization']
   })
 );
+// read json body
 app.use(express.json());
 
-// Serve the Phase 1 pages, so http://localhost:5000 opens the store
+// serve the frontend
 app.use(express.static(path.join(__dirname, '..', 'frontend')));
 
+// health check
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
 });
 
 // ========== Products routes (member 2) ==========
+// allowed product fields
 const productFields = Object.keys(Product.schema.paths).filter(
   (field) => !['_id', '__v', 'createdAt', 'updatedAt'].includes(field)
 );
@@ -55,6 +61,7 @@ function isProductBody(body) {
   return body !== null && typeof body === 'object' && !Array.isArray(body);
 }
 
+// get all products (with filters)
 app.get('/api/products', async (req, res, next) => {
   try {
     const filter = {};
@@ -83,6 +90,7 @@ app.get('/api/products', async (req, res, next) => {
   }
 });
 
+// get one product
 app.get('/api/products/:id', async (req, res, next) => {
   try {
     if (!mongoose.isObjectIdOrHexString(req.params.id)) {
@@ -100,6 +108,7 @@ app.get('/api/products/:id', async (req, res, next) => {
   }
 });
 
+// add product
 app.post('/api/products', async (req, res, next) => {
   try {
     if (!isProductBody(req.body)) {
@@ -118,6 +127,7 @@ app.post('/api/products', async (req, res, next) => {
   }
 });
 
+// edit product
 app.put('/api/products/:id', async (req, res, next) => {
   try {
     if (!mongoose.isObjectIdOrHexString(req.params.id)) {
@@ -146,6 +156,7 @@ app.put('/api/products/:id', async (req, res, next) => {
   }
 });
 
+// delete product
 app.delete('/api/products/:id', async (req, res, next) => {
   try {
     if (!mongoose.isObjectIdOrHexString(req.params.id)) {
@@ -165,6 +176,7 @@ app.delete('/api/products/:id', async (req, res, next) => {
 
 
 // ========== Orders routes (member 3) ==========
+// order settings
 const ORDER_STATUSES = ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled'];
 const PAYMENT_METHODS = ['cod', 'card'];
 const SHIPPING_FEE = 150;
@@ -175,6 +187,7 @@ function isPlainObject(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
+// make order reference
 function generateOrderRef() {
   const now = new Date();
   const y = now.getFullYear();
@@ -184,6 +197,7 @@ function generateOrderRef() {
   return `CEV-${y}${m}${d}-${rand}`;
 }
 
+// check order data
 function validateOrderPayload(body) {
   const errors = [];
 
@@ -249,6 +263,7 @@ function validateOrderPayload(body) {
   return { errors };
 }
 
+// get orders
 app.get('/api/orders', async (req, res, next) => {
   try {
     const filter = {};
@@ -276,6 +291,7 @@ app.get('/api/orders', async (req, res, next) => {
   }
 });
 
+// get one order
 app.get('/api/orders/:id', async (req, res, next) => {
   try {
     if (!mongoose.isObjectIdOrHexString(req.params.id)) {
@@ -293,6 +309,7 @@ app.get('/api/orders/:id', async (req, res, next) => {
   }
 });
 
+// create order (the server calculates the prices)
 app.post('/api/orders', async (req, res, next) => {
   try {
     const { errors } = validateOrderPayload(req.body);
@@ -300,10 +317,12 @@ app.post('/api/orders', async (req, res, next) => {
       return res.status(400).json({ error: errors[0], details: errors });
     }
 
+    // get the products from the database
     const requestedIds = [...new Set(req.body.items.map((item) => String(item.product || item.id)))];
     const dbProducts = await Product.find({ _id: { $in: requestedIds } });
     const productMap = new Map(dbProducts.map((p) => [String(p._id), p]));
 
+    // check each item
     const resolvedItems = [];
     for (const item of req.body.items) {
       const productId = String(item.product || item.id);
@@ -323,6 +342,7 @@ app.post('/api/orders', async (req, res, next) => {
       });
     }
 
+    // totals and shipping
     const subtotal = resolvedItems.reduce((sum, item) => sum + item.price * item.qty, 0);
     const shippingCost = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
     const total = subtotal + shippingCost;
@@ -332,6 +352,7 @@ app.post('/api/orders', async (req, res, next) => {
         ? req.body.ref.trim()
         : generateOrderRef();
 
+    // save order
     const order = await Order.create({
       ref,
       customer: {
@@ -368,10 +389,12 @@ app.post('/api/orders', async (req, res, next) => {
 
 
 // ---------- Fallbacks (keep these last) ----------
+// unknown api route
 app.use('/api', (req, res) => {
   res.status(404).json({ error: 'Route not found' });
 });
 
+// error handler
 app.use((err, req, res, next) => {
   if (err.type === 'entity.parse.failed') {
     return res.status(400).json({ error: 'Invalid JSON body' });
@@ -390,6 +413,7 @@ app.use((err, req, res, next) => {
 });
 
 // ---------- Start ----------
+// connect to database, then start the server
 connectDB()
   .then(() => {
     app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));

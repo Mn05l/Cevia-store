@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 
+// order item
 const orderItemSchema = new mongoose.Schema(
   {
     product: { type: mongoose.Schema.Types.ObjectId, ref: 'Product', required: true },
@@ -11,6 +12,7 @@ const orderItemSchema = new mongoose.Schema(
   { _id: false }
 );
 
+// order schema
 const orderSchema = new mongoose.Schema(
   {
     ref: { type: String, required: [true, 'Order reference is required'], unique: true, trim: true },

@@ -4,6 +4,7 @@ function getCurrentTheme() {
   return document.documentElement.getAttribute('data-theme') || 'light';
 }
 
+// change theme
 function setTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   try {

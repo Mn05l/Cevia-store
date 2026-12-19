@@ -49,6 +49,7 @@ function showFeaturedMessage(text, withRetry) {
     productsGrid.replaceChildren(message);
 }
 
+// load featured products
 async function loadFeaturedProducts() {
   if (!productsGrid) return;
   productsGrid.setAttribute('aria-busy', 'true');
