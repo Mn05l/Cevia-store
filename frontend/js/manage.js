@@ -77,6 +77,7 @@ function fillSelect(select, values, placeholder) {
   });
 }
 
+// read form values
 // Same rules as the Product model on the server; the server still re-checks.
 function readForm() {
   const f = form.elements;
@@ -93,6 +94,7 @@ function readForm() {
   };
 }
 
+// check form
 function validate(data) {
   const errors = {};
   if (!data.name) errors.name = 'Name is required.';
@@ -109,6 +111,7 @@ function clearErrors() {
   ['name', 'gender', 'category', 'size', 'price', 'image'].forEach(name => setFieldError(name, ''));
 }
 
+// add mode
 function setAddMode() {
   editingId = null;
   form.reset();
@@ -121,6 +124,7 @@ function setAddMode() {
   renderList();
 }
 
+// edit mode
 function setEditMode(product) {
   editingId = product._id || product.id;
   clearErrors();
@@ -144,6 +148,7 @@ function setEditMode(product) {
   f.name.focus({ preventScroll: true });
 }
 
+// save (add or edit)
 async function handleSubmit(event) {
   event.preventDefault();
   if (saving) return;
@@ -178,6 +183,7 @@ async function handleSubmit(event) {
 
 /* ---------- List ---------- */
 
+// list item
 function createItem(product) {
   const li = document.createElement('li');
   li.className = 'manage-item';
@@ -228,6 +234,7 @@ function renderList() {
   totalEl.textContent = items.length ? `(${items.length})` : '';
 }
 
+// delete product
 async function deleteProduct(product, button) {
   if (!window.confirm(`Delete "${product.name}"? This cannot be undone.`)) return;
   button.disabled = true;
@@ -260,6 +267,7 @@ function showListStatus(text, isError) {
   }
 }
 
+// load products
 async function loadProducts() {
   listEl.setAttribute('aria-busy', 'true');
   if (items.length === 0) showListStatus('Loading products…', false);
@@ -299,7 +307,7 @@ form.addEventListener('submit', handleSubmit);
 cancelBtn.addEventListener('click', () => { setAddMode(); showMessage(''); });
 loadProducts().catch(() => {});
 
-/* TEMP: theme icon, same as shop.js. Delete when the team shares this code. */
+/* Theme icon */
 (function syncThemeIcon() {
   const themeButton = document.querySelector('.theme-toggle');
   if (!themeButton) return;

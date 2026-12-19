@@ -5,6 +5,7 @@
    Express + MongoDB backend instead of hardcoded Phase 1 data.
    ========================================================================== */
 
+// api address
 const LIVE_SERVER_PORTS = new Set(['5500', '5501', '3000', '8080']);
 
 const API_BASE_URL =
@@ -14,6 +15,7 @@ const API_BASE_URL =
     ? 'http://localhost:5000/api'
     : '/api');
 
+// _id -> id
 function normalizeProduct(product) {
   if (!product || typeof product !== 'object') return product;
   return {
@@ -22,6 +24,7 @@ function normalizeProduct(product) {
   };
 }
 
+// build the ?query string
 function buildQueryString(params = {}) {
   const search = new URLSearchParams();
   Object.entries(params).forEach(([key, value]) => {
@@ -33,6 +36,7 @@ function buildQueryString(params = {}) {
   return qs ? `?${qs}` : '';
 }
 
+// main fetch function
 async function apiRequest(endpoint, options = {}) {
   const headers = {
     Accept: 'application/json',
@@ -143,6 +147,7 @@ async function createOrder(orderData) {
   });
 }
 
+// export functions
 window.CeviaAPI = {
   API_BASE_URL,
   apiRequest,

@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 
+// connect to MongoDB
 async function connectDB() {
   const uri = process.env.MONGO_URI;
   if (!uri) {

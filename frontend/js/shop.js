@@ -3,6 +3,7 @@
    Owner: member 4
    Depends on (loaded before this file): utils.js, api.js, storage.js
    ========================================================================== */
+// products from the api (filter and sort run in the browser)
 let apiProducts = [];
 const searchInput = document.getElementById('shop-search');
 const genderSelect = document.getElementById('shop-gender');
@@ -137,6 +138,7 @@ function updateCount(shown) {
   }
 }
 
+// show results
 function render() {
   const results = sortProducts(filterProducts());
 
@@ -173,6 +175,7 @@ document.getElementById('shop-empty-reset').addEventListener('click', resetFilte
 document.getElementById('shop-form').addEventListener('submit', event => {
   event.preventDefault();
 });
+// load products from the api
 async function loadShopProducts() {
   try {
     grid.innerHTML = '<li>Loading products...</li>';
@@ -193,9 +196,7 @@ async function loadShopProducts() {
 loadShopProducts();
 
 
-/* ---------- TEMP: theme icon ----------
-   Copy of the inline script in index.html. Delete this block when the team
-   moves that code to a shared file. */
+/* ---------- Theme icon ---------- */
 (function syncThemeIcon() {
   const themeButton = document.querySelector('.theme-toggle');
   if (!themeButton) return;

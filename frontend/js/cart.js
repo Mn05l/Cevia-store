@@ -1,12 +1,15 @@
 (function () {
+  // shipping rules
   const SHIPPING_FEE = 150;
   const FREE_SHIPPING_THRESHOLD = 10000;
   const MAX_ITEM_QTY = 99;
   const ORDERS_KEY = 'cevia_orders';
   const SESSION_KEY = 'cevia_user';
 
+  // products from the api
   let availableProducts = [];
 
+  // cart items with product data
   function resolveCartItems() {
     const rawCart = getCart();
     const items = [];
@@ -42,6 +45,7 @@
     return { items, removedNames };
   }
 
+  // totals
   function calculateTotals(items) {
     let itemCount = 0;
     let subtotal = 0;
@@ -70,6 +74,7 @@
     };
   }
 
+  // cart row
   function buildCartItemRow({ product, qty }) {
     const li = document.createElement('li');
     li.className = 'cart-item';
@@ -170,6 +175,7 @@
     el.hidden = false;
   }
 
+  // cart page
   function initCartPage() {
     const contentEl = document.getElementById('cart-content');
     const emptyEl = document.getElementById('cart-empty');
@@ -371,6 +377,7 @@
     return null;
   }
 
+  // check card expiry
   function isValidExpiry(value) {
     const match = /^(\d{2})\s*\/\s*(\d{2})$/.exec(value.trim());
 
@@ -391,6 +398,7 @@
     );
   }
 
+  // checkout page
   function initCheckoutPage() {
     const contentEl = document.getElementById('checkout-content');
     const emptyEl = document.getElementById('checkout-empty');
@@ -543,6 +551,7 @@
       return { items, totals };
     }
 
+    // check form
     function validateForm() {
       let firstInvalid = null;
 
@@ -611,6 +620,7 @@
       return firstInvalid;
     }
 
+    // place order
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
 
@@ -666,6 +676,7 @@
           };
         });
 
+        // order data sent to the api
         const orderData = {
           customer: {
             name: fields.name.input.value.trim(),
@@ -684,6 +695,7 @@
           items: orderItems
         };
 
+        // send order
         const savedOrder = await CeviaAPI.createOrder(orderData);
 
         saveOrder(savedOrder);
@@ -747,6 +759,7 @@
     renderSummary();
   }
 
+  // start
   async function initializeCartAndCheckout() {
     try {
       availableProducts = await CeviaAPI.fetchProducts();

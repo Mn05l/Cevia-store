@@ -4,6 +4,7 @@ const connectDB = require('./db');
 const Product = require('./models/Product');
 const products = require('./data');
 
+// add products from data.js (deletes the old ones)
 async function seed() {
   try {
     await connectDB();

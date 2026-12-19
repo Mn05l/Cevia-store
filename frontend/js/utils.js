@@ -9,6 +9,7 @@ const CURRENCY = 'EGP';
 const GENDERS = ['men', 'women', 'unisex'];
 const CATEGORIES = ['floral', 'woody', 'oriental', 'fresh', 'citrus', 'musky'];
 
+// format price
 function formatPrice(price) {
   return `${price.toLocaleString('en-US')} ${CURRENCY}`;
 }

@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const GENDERS = ['men', 'women', 'unisex'];
 const CATEGORIES = ['floral', 'woody', 'oriental', 'fresh', 'citrus', 'musky'];
 
+// product schema
 const productSchema = new mongoose.Schema(
   {
     name: { type: String, required: [true, 'Product name is required'], trim: true },

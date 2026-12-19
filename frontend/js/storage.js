@@ -1,3 +1,4 @@
+// cart is saved in localStorage
 const CART_KEY = 'cevia_cart';
 
 // Product ids are MongoDB ObjectId strings (24 hex characters).
@@ -5,6 +6,7 @@ const CART_KEY = 'cevia_cart';
 // so the header badge always matches what the cart page can show.
 const CART_ID_PATTERN = /^[a-f0-9]{24}$/i;
 
+// get cart
 function getCart() {
   try {
     const cart = JSON.parse(localStorage.getItem(CART_KEY));
@@ -25,6 +27,7 @@ function saveCart(cart) {
   updateCartBadge();
 }
 
+// add to cart
 function addToCart(productId, qty = 1) {
   const cart = getCart();
   const id = productId != null ? String(productId).trim() : '';
@@ -43,6 +46,7 @@ function addToCart(productId, qty = 1) {
   return cart;
 }
 
+// change quantity
 function updateCartQty(productId, qty) {
   let cart = getCart();
   const id = productId != null ? String(productId).trim() : '';
@@ -79,6 +83,7 @@ function clearCart() {
   updateCartBadge();
 }
 
+// update cart number
 function updateCartBadge() {
   const count = getCartCount();
   document.querySelectorAll('[data-cart-count]').forEach(el => {
